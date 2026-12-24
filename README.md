@@ -175,4 +175,6 @@ A few things are simplified on purpose. Paint sets in seconds here, not in tens 
 
 ## Credits
 
-The idea comes from macro photos of real pieces made this way, with acrylic ink dripped from a palette knife. The code was written with [Claude Code](https://claude.com/claude-code).
+Inspired by [Dave Gottfried](https://davegottfried.com/)’s macro photos of dripped acrylic ink. The Porcelain paints take their colors from one of his photos, and the `match1` scenes are a study of another. He isn’t involved in this project, and his photos aren’t included.
+
+The code was written with [Claude Code](https://claude.com/claude-code).
