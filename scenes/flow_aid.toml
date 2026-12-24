@@ -1,0 +1,64 @@
+# Opaque inks on white card; after the drips, as the ink starts to set, a few
+# drops of diluted flow aid (clear, low surface tension) land and push the ink
+# apart into a large bloom with a sharp rim.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 8
+
+[inks]
+blue = { base = "phthalo_blue" }
+magenta = { base = "quin_magenta" }
+yellow = { base = "hansa_yellow" }
+white = { base = "titanium_white" }
+black = { base = "carbon_black", opacity = 1.0 }
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 1.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+
+[base]
+puddles = 20
+weights = { blue = 0.24, magenta = 0.3, yellow = 0.2, white = 0.16, black = 0.10 }
+softness_mm = 0.45
+warp_mm = 1.0
+
+[[stroke]]
+kind = "knife"
+direction_deg = 100
+travel_mm = 7.0
+lane_mm = 0.4
+contrast = 0.7
+
+[drips]
+count = 5
+diameter_mm = [1.4, 2.0]
+height_mm = 30
+times_s = [0.0, 1.0]
+region_mm = [6.0, 14.0, 6.0, 14.0]
+stripes = [2, 4]
+
+[flow_aid]
+sigma_mN = 34.0          # diluted flow aid: ~34 mN/m vs ~43 for the inks
+count = 6
+times_s = [5.0, 5.6]     # lands as the ink starts to set (viscosity already up 4-10x)
+diameter_mm = [0.5, 0.8]
+region_mm = [6.0, 14.0, 6.0, 14.0]
+
+[render]
+substrate = "white"
+opacity = 0.8
+upsample = 4
+f_number = 8.0
+vignette = 0.0
+
+[output]
+end_s = 14.0
+stills_s = [4.9, 7.0, 14.0]

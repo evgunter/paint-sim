@@ -1,0 +1,173 @@
+# Round 13 shape study: two very large, calm lobes cut by the frame, a few small detailed
+# drops, and a thicker ground that is pushed out between them.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 133
+fine_lines = true
+
+[paint]
+set = "paints/ember.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.28
+dt_max = 0.05
+solver_mix = 6
+
+[drying]
+set_time_s = 16.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 200.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 5
+f_number = 8.0
+focus_stack = 8
+exposure = 0.75
+key_azimuth_deg = 265
+shading = 0.9
+bead_light = true
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[output]
+end_s = 3.2
+stills_s = [3.2]
+
+[base]
+kind = "tones"
+direction_deg = 75
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 71
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[[drip]]                        # a dark lobe: seven pours one inside the other, off the left edge
+t = 0.2
+at_mm = [3.6, 9.4]
+diameter_mm = 7.2
+pattern = "stack"
+seed = 5
+count = 7
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+paint = { tone = -0.5, dabs = 12 }
+
+[[drip]]                        # a hanging drop into the top of it: one outline
+t = 0.6
+at_mm = [6.4, 4.6]
+diameter_mm = 4.4
+pattern = "hang"
+seed = 11
+tip_toward_deg = 320
+round_ends = true
+paint = { dabs = 14 }
+
+[[drip]]                        # a light lobe lands into them, off the right edge
+t = 1.1
+at_mm = [13.4, 6.6]
+diameter_mm = 5.8
+pattern = "stack"
+seed = 8
+count = 6
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+paint = { tone = 0.9, dabs = 12 }
+palette = { seed = 6 }
+
+[[drip]]                        # and one into its foot
+t = 1.5
+at_mm = [11.2, 11.6]
+diameter_mm = 3.4
+pattern = "hang"
+seed = 12
+tip_toward_deg = 250
+round_ends = true
+palette = { seed = 9, strokes = 8 }
+paint = { tone = 0.3, dabs = 18 }
+
+[[drip]]                        # small ones, full of detail
+t = 1.9
+at_mm = [4.6, 10.6]
+diameter_mm = 1.9
+pattern = "coil"
+seed = 21
+rate_mm3_s = 200
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 9, strokes = 9 }
+
+[[drip]]
+t = 2.1
+at_mm = [11.0, 5.2]
+diameter_mm = 1.5
+pattern = "stack"
+seed = 31
+count = 16
+mixed = 0.7
+uneven = 1.0
+palette = { seed = 9, strokes = 9 }
+
+[[drip]]
+t = 2.2
+at_mm = [6.2, 8.6]
+diameter_mm = 0.9
+pattern = "hang"
+seed = 17
+tip_toward_deg = 140
+round_ends = true
+palette = { seed = 8, strokes = 9 }
+
+[[drip]]
+t = 2.3
+at_mm = [12.4, 7.2]
+diameter_mm = 1.0
+pattern = "hang"
+seed = 13
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 8, strokes = 9 }

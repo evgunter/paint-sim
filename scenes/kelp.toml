@@ -1,0 +1,204 @@
+# Round 16: long fronds up from the bottom edge, all in one current: five drops let go by a knife
+# moving up and curving off.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 152
+fine_lines = true
+
+[paint]
+set = "paints/moss.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 4
+exposure = 0.75
+key_azimuth_deg = 265
+shading = 0.9
+bead_light = true
+fine_smooth = 1.0               # sheets of paint thinner than a cell as even lines, not rows of beads
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[base]
+kind = "tones"
+direction_deg = 95
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 78
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[output]
+end_s = 3.2
+stills_s = [2.3, 2.7, 3.2]
+
+[[drip]]
+t = 0.2
+at_mm = [11.6, 13.8]
+diameter_mm = 5.6
+pattern = "stack"
+seed = 5
+count = 6
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { tone = -0.5, dabs = 14 }
+trail_mm = 11.0
+trail_deg = -100
+trail_turn_deg = -60
+trail_curl = 0.8
+trail_power = 2.6
+
+[[drip]]
+t = 0.6
+at_mm = [4.2, 14.2]
+diameter_mm = 5.0
+pattern = "coil"
+seed = 21
+rate_mm3_s = 260
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+trail_mm = 13.0
+trail_deg = -84
+trail_turn_deg = 70
+trail_curl = 1.0
+trail_power = 2.8
+
+[[drip]]
+t = 1.0
+at_mm = [8.0, 14.6]
+diameter_mm = 4.4
+pattern = "hang"
+seed = 11
+tip_toward_deg = 90
+round_ends = true
+palette = { seed = 6 }
+paint = { tone = 0.6, dabs = 16 }
+trail_mm = 12.0
+trail_deg = -96
+trail_turn_deg = 95
+trail_curl = 1.2
+trail_power = 2.8
+
+[[drip]]
+t = 1.35
+at_mm = [1.8, 10.4]
+diameter_mm = 2.8
+pattern = "coil"
+seed = 22
+rate_mm3_s = 260
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+trail_mm = 9.0
+trail_deg = -60
+trail_turn_deg = -80
+trail_curl = 1.0
+trail_power = 2.8
+
+[[drip]]
+t = 1.6
+at_mm = [13.0, 11.0]
+diameter_mm = 2.4
+pattern = "stack"
+seed = 31
+count = 6
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { tone = 0.8, dabs = 10 }
+trail_mm = 7.0
+trail_deg = -110
+trail_turn_deg = 90
+trail_curl = 1.0
+trail_power = 2.8
+
+[[drip]]
+t = 2.05
+at_mm = [11.6, 4.0]
+diameter_mm = 1.2
+pattern = "stack"
+seed = 8
+count = 5
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { tone = 0.9, dabs = 9 }
+
+[[drip]]
+t = 2.12
+at_mm = [12.7, 5.7]
+diameter_mm = 0.6
+pattern = "hang"
+seed = 17
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 8, strokes = 9 }
+
+[[drip]]
+t = 2.16
+at_mm = [10.6, 2.9]
+diameter_mm = 0.45
+pattern = "hang"
+seed = 13
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 8, strokes = 9 }

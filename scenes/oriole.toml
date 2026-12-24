@@ -1,0 +1,172 @@
+# Round 16: a broad ribbon that doubles back on itself, and a light drop let go by a moving knife off
+# the top right corner.  The tail came out as a beak and a small dark drop landed where the eye is.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 141
+fine_lines = true
+
+[paint]
+set = "paints/ember.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+solver_quick = true             # the same solver, leaner
+cfl = 0.45                      # how far paint may move per time step, as a share of a cell
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 4
+exposure = 0.75
+key_azimuth_deg = 265
+shading = 0.9
+bead_light = true
+fine_smooth = 1.0               # sheets of paint thinner than a cell as even lines, not rows of beads
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[base]
+kind = "tones"
+direction_deg = 20
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 74
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[output]
+end_s = 3.2
+stills_s = [2.3, 2.7, 3.2]
+
+[[drip]]                        # a broad ribbon, doubling back twice
+t = 0.2
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 81
+rate_mm3_s = 170
+knife_mm = 9
+runs_dry = 0.3
+film_mm = 1.0
+path_mm = [[-9.0, -3.4], [-3.0, -5.4], [2.6, -4.8], [4.7, -2.4], [2.2, -0.3], [-2.4, 0.2], [-4.6, 2.5], [-2.2, 4.4], [3.0, 3.8], [9.0, 0.8]]
+duration_s = 1.0
+palette = { seed = 31 }
+
+[[drip]]                        # a very big drop, most of it below the frame
+t = 0.9
+at_mm = [9.4, 14.6]
+diameter_mm = 5.4
+pattern = "hang"
+seed = 11
+tip_toward_deg = 280
+round_ends = true
+palette = { seed = 6 }
+paint = { dabs = 14, tone = 0.6 }   # lighter paints: without tone it came out a muddy gray
+
+[[drip]]                        # a light lobe off the top right corner
+t = 1.3
+at_mm = [13.8, 3.0]
+diameter_mm = 4.6
+pattern = "stack"
+seed = 8
+count = 6
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { tone = 0.8, dabs = 12 }
+trail_mm = 3.5
+trail_deg = 160
+trail_turn_deg = -60
+trail_curl = 1.0
+
+[[drip]]                        # a coil on the ribbon, by its second bend
+t = 1.6
+at_mm = [4.0, 7.6]
+diameter_mm = 2.3
+pattern = "coil"
+seed = 21
+rate_mm3_s = 260
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+
+[[drip]]                        # in the bend
+t = 2.0
+at_mm = [9.7, 5.6]
+diameter_mm = 1.3
+pattern = "hang"
+seed = 17
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 8, strokes = 9 }
+
+[[drip]]
+t = 2.1
+at_mm = [12.2, 9.9]
+diameter_mm = 1.0
+pattern = "stack"
+seed = 31
+count = 14
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 9, strokes = 9 }
+
+[[drip]]
+t = 2.2
+at_mm = [5.9, 12.9]
+diameter_mm = 0.7
+pattern = "hang"
+seed = 13
+tip_toward_deg = 140
+round_ends = true
+palette = { seed = 8, strokes = 9 }

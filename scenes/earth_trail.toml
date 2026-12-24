@@ -1,0 +1,265 @@
+# Round 9: a trail of drops falling off the knife as it moves, big to small,
+# across a ground of earth colours, plus a drop from a second pass. Umber,
+# burnt sienna, ochre, sand and bone with turquoise and gold highlights. The
+# iron-oxide paints are coarse: dark red-brown grains in the sienna and ochre,
+# and a cloud of sienna worked into the ground. Thick drip paint with a small
+# yield stress (5 Pa). Coordinates are canvas mm: the 15 mm view starts at (2.5, 2.5).
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 94
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+umber = { base = "carbon_black", color = "#2e1d12", opacity = 0.95 }   # raw umber
+sienna = { base = "quin_magenta", color = "#7c3317" }                  # burnt sienna (coarse)
+ochre = { base = "hansa_yellow", color = "#b9842f" }                   # yellow ochre (coarse)
+sand = { base = "titanium_white", color = "#cbb48a", pearl = 0.2 }     # sand
+bone = { base = "titanium_white", color = "#ece3cf", pearl = 0.4 }     # bone
+turquoise = { base = "phthalo_blue", color = "#1f8c8a", pearl = 0.35 } # turquoise highlight
+deepteal = { base = "phthalo_blue", color = "#123f45" }                # deep teal
+gold = { base = "hansa_yellow", color = "#e0b453", pearl = 0.55 }      # gold highlight
+oxide = { base = "carbon_black", color = "#3b1a10", opacity = 0.95 }   # dark iron oxide (grains)
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[base]
+kind = "tones"
+ramp = ["black", "umber", "sienna", "ochre", "sand", "bone"]
+direction_deg = 10
+warp_mm = 1.1
+warp_scale_mm = 3.0
+field_mm = [1.0, 4.5]
+lined_share = 0.5
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+tone_weights = { black = 1.2, umber = 1.6, sienna = 1.0, ochre = 0.6, sand = 0.4, bone = 0.25 }
+accents = { inks = ["turquoise", "deepteal", "gold"], weights = [0.35, 0.35, 0.3], rate = 0.05 }
+seed = 5
+
+[[base.clouds]]                 # a cloud of sienna worked into the ground, lower left
+ink = "sienna"
+at_mm = [5.0, 14.5]
+radius_mm = 2.5
+edge_mm = 1.0
+scale_mm = 0.8
+stretch = 3.0
+share = 0.6
+amount = 0.8
+soft = 1.0
+mottle = 0.5
+
+[speckle]
+ink = "oxide"
+hosts = ["sand", "bone", "gold"]
+density = 0.25
+cell_um = 150
+size_um = [10, 25]
+strength = 0.6
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.3
+scale_mm = 2.5
+seed = 9
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 10
+
+[drips]
+count = 0
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+deposit_height = 1.0            # it barely spreads on impact: lands no taller than the drop (round 9)
+
+# the trail: the knife moving down and right, shedding smaller drops as it goes
+[[drip]]
+t = 0.0
+at_mm = [6.2, 5.8]
+diameter_mm = 3.3
+pattern = "fan"
+layout = "load"
+broad = ["bone", "black", "turquoise"]
+broad_widths = [0.45, 0.3, 0.25]
+broad_share = 0.6
+thin = [30, 45]
+stripes = ["sienna", "gold", "deepteal", "sand", "umber", "ochre", "black"]
+widths = [0.9, 0.5, 0.6, 0.7, 0.6, 0.6, 0.4]
+streaks = 0.8
+fade = 0.7
+fade_only = ["bone"]
+fade_inks = ["sand", "ochre"]
+apex = 0.3
+apex_deg = 315
+twist = 0.8
+fan_seed = 51
+
+[[drip]]
+t = 0.25
+at_mm = [9.8, 9.4]
+diameter_mm = 2.7
+pattern = "fan"
+layout = "load"
+broad = ["sienna", "bone"]
+broad_share = 0.55
+thin = [24, 36]
+stripes = ["turquoise", "black", "gold", "sand", "deepteal"]
+widths = [0.8, 0.5, 0.5, 0.7, 0.6]
+streaks = 0.8
+apex = 0.3
+apex_deg = 315
+twist = 0.7
+fan_seed = 52
+
+[[drip]]
+t = 0.5
+at_mm = [12.8, 12.6]
+diameter_mm = 2.2
+pattern = "fan"
+layout = "load"
+broad = ["black", "gold"]
+broad_share = 0.55
+thin = [18, 26]
+stripes = ["bone", "turquoise", "sienna", "sand"]
+widths = [0.6, 0.7, 0.7, 0.6]
+streaks = 0.8
+apex = 0.3
+apex_deg = 315
+twist = 0.6
+fan_seed = 53
+
+[[drip]]
+t = 0.75
+at_mm = [15.1, 15.3]
+diameter_mm = 1.6
+pattern = "fan"
+layout = "load"
+broad = ["turquoise", "bone"]
+thin = [12, 18]
+stripes = ["umber", "gold", "sienna"]
+widths = [0.6, 0.5, 0.7]
+apex = 0.3
+apex_deg = 315
+twist = 0.5
+fan_seed = 54
+
+# one landing on the first, and a drop from a second pass at the top right
+[[drip]]
+t = 1.0
+at_mm = [7.2, 6.9]
+diameter_mm = 1.5
+pattern = "fan"
+layout = "load"
+broad = ["gold", "deepteal"]
+thin = [12, 16]
+stripes = ["bone", "sienna", "black"]
+widths = [0.6, 0.7, 0.5]
+apex = 0.3
+apex_deg = 120
+twist = 0.6
+fan_seed = 55
+
+[[drip]]
+t = 1.4
+at_mm = [14.6, 5.6]
+diameter_mm = 2.4
+pattern = "fan"
+layout = "load"
+broad = ["ochre", "black", "bone"]
+broad_widths = [0.4, 0.35, 0.25]
+broad_share = 0.6
+thin = [20, 30]
+stripes = ["turquoise", "sienna", "sand", "gold", "deepteal"]
+widths = [0.7, 0.7, 0.6, 0.5, 0.5]
+streaks = 0.8
+apex = 0.3
+apex_deg = 160
+twist = 0.8
+fan_seed = 56
+
+# late: an ink bead and clear beads
+[[drip]]
+t = 19.9
+at_mm = [9.4, 8.6]
+diameter_mm = 0.45
+pattern = "fan"
+layout = "load"
+broad = ["turquoise", "black"]
+thin = [8, 12]
+stripes = ["bone", "gold", "sienna"]
+widths = [0.6, 0.5, 0.6]
+apex = 0.25
+fan_seed = 57
+
+[[bead]]
+t = 19.9
+at_mm = [5.4, 5.0]
+diameter_mm = 0.55
+
+[[bead]]
+t = 19.9
+at_mm = [11.0, 15.0]
+diameter_mm = 0.45
+
+[[bead]]
+t = 19.9
+at_mm = [15.6, 9.8]
+diameter_mm = 0.35
+
+[[bead]]
+t = 19.9
+at_mm = [4.0, 10.6]
+diameter_mm = 0.5
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8                 # round 9: 8 frames from the ground to the top of the tallest dome
+vignette = 0.0
+exposure = 0.72                 # the study's light: darker exposure,
+key_azimuth_deg = 270           # a key light from the top of the picture,
+shading = 0.9                   # modelling the relief strongly
+
+[render.studio]
+key_polar_deg = 60              # low: grazes the domes
+ring_radiance = 0.3             # a dim overhead ring
+ambient = 0.012                 # a darker room
+key_soft = 0.35                 # the softbox's edge fades, so its reflection on the big domes reads as glare, not a pasted shape
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 7.0, 14.0, 19.95]
+
+[[render.grains]]               # the iron oxides are coarse: much of their colour in grains
+ink = "oxide"
+hosts = { sienna = 1.0, ochre = 0.5 }
+cell_um = 16
+size_um = [6, 16]
+tint = 0.6
+strength = 0.85
+
+[[render.grains]]               # fine dark grains in the light paint
+ink = "oxide"
+hosts = { sand = 0.06, bone = 0.03, gold = 0.06 }
+cell_um = 30
+size_um = [8, 18]
+strength = 0.8

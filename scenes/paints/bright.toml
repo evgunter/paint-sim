@@ -1,0 +1,56 @@
+like = "base.toml"
+# The pigments of the bright sets.  The last three come only as particles, big enough to
+# see.  They don't tint the paint they are in, so a bright red can carry bronze and blue
+# and stay a bright red.
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0, color = "#222222" }
+white = { base = "titanium_white", color = "#f1e8d8", pearl = 0.15 }
+umber = { base = "hansa_yellow", color = "#573519" }
+ochre = { base = "hansa_yellow", color = "#c1934a", pearl = 0.25 }
+gold = { base = "hansa_yellow", color = "#e0a52e", pearl = 0.4 }
+orange = { base = "hansa_yellow", color = "#dc6f25", pearl = 0.15 }
+red = { base = "quin_magenta", color = "#d0351f" }
+pink = { base = "quin_magenta", color = "#cf8078" }
+rose = { base = "quin_magenta", color = "#c2506c", pearl = 0.2 }
+violet = { base = "quin_magenta", color = "#5b3180" }
+cobalt = { base = "phthalo_blue", color = "#2856b4" }
+blue = { base = "phthalo_blue", color = "#3f6585" }
+navy = { base = "phthalo_blue", color = "#14234c" }
+turq = { base = "phthalo_blue", color = "#2bb2c4", pearl = 0.15 }
+teal = { base = "phthalo_blue", color = "#127780" }
+moss = { base = "hansa_yellow", color = "#5f6f22" }
+bronze = { base = "hansa_yellow", color = "#b07a3c", pearl = 0.9 }
+bluedust = { base = "phthalo_blue", color = "#3563b8" }
+chalk = { base = "titanium_white", color = "#f0e8dc" }
+
+[paints]                        # mixes the bright sets have in common
+soot = { black = 0.81, navy = 0.07, bronze = 0.05, umber = 0.04, ochre = 0.02, bluedust = 0.02 }
+ink = { navy = 0.87, bronze = 0.035, bluedust = 0.035, black = 0.03, white = 0.02, pink = 0.02 }
+cream = { white = 0.83, umber = 0.06, ochre = 0.035, bluedust = 0.03, bronze = 0.03, black = 0.02 }
+flame = { red = 0.8, orange = 0.11, bronze = 0.06, bluedust = 0.03 }
+
+[particles]
+black = { coarse = 0.2, size_um = [8, 30], tilt = 0.7 }
+umber = { coarse = 0.12, size_um = [8, 24], tilt = 0.5 }
+ochre = { coarse = 0.12, size_um = [6, 18], tilt = 0.5 }
+gold = { coarse = 0.15, size_um = [6, 18], tilt = 0.5 }
+orange = { coarse = 0.12, size_um = [6, 16], tilt = 0.5 }
+red = { coarse = 0.1, size_um = [6, 18], tilt = 0.5 }
+rose = { coarse = 0.1, size_um = [6, 16], tilt = 0.5 }
+violet = { coarse = 0.05, size_um = [6, 16], tilt = 0.5 }
+blue = { coarse = 0.05, size_um = [6, 16], tilt = 0.5 }
+pink = { coarse = 0.2, size_um = [6, 16], tilt = 0.5 }
+cobalt = { coarse = 0.05, size_um = [6, 16], tilt = 0.5 }
+white = { coarse = 0.08, size_um = [6, 16], tilt = 0.5 }
+navy = { coarse = 0.08, size_um = [6, 20], tilt = 0.5 }
+teal = { coarse = 0.05, size_um = [6, 16], tilt = 0.5 }
+turq = { coarse = 0.1, size_um = [6, 16], tilt = 0.5 }
+moss = { coarse = 0.08, size_um = [6, 20], tilt = 0.5 }
+bronze = { coarse = 1.0, size_um = [6, 22], tilt = 0.6 }
+bluedust = { coarse = 1.0, size_um = [6, 20], tilt = 0.6 }
+chalk = { coarse = 1.0, size_um = [5, 14], tilt = 0.6 }
+
+[render]
+exposure_times = 1.3            # brighter than the scene says: these paints can take it
+black_point = 0.012             # and developed with deeper blacks

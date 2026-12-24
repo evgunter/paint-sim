@@ -1,0 +1,197 @@
+# Round 10: a thread of paint poured from a moving knife. It falls faster than the
+# knife moves, so it coils and loops as it lands, like honey (geometric rope model,
+# Brun et al. 2015): tight coils where the knife is slow, open loops and waves where
+# it hurries. A finer thread from higher up is laid over it. The stripes run along
+# the thread; they come from a palette of dabs partly mixed by the knife.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 111
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+aubergine = { base = "carbon_black", color = "#2a1630", opacity = 0.95 }
+plum = { base = "quin_magenta", color = "#55223f" }
+navy = { base = "carbon_black", color = "#13203f", opacity = 0.95 }
+prussian = { base = "phthalo_blue", color = "#174a73" }
+sea = { base = "phthalo_blue", color = "#2b8a86", pearl = 0.35 }
+aqua = { base = "titanium_white", color = "#a9d3cf", pearl = 0.4 }
+ivory = { base = "titanium_white", color = "#f0e7d2", pearl = 0.4 }
+saffron = { base = "hansa_yellow", color = "#e0a02f", pearl = 0.5 }
+vermilion = { base = "quin_magenta", color = "#c2432a" }
+oxide = { base = "carbon_black", color = "#2b1420", opacity = 0.95 }
+
+[palette]
+inks = ["navy", "prussian", "sea", "aqua", "ivory", "saffron", "vermilion", "black"]
+weights = [1.3, 1.2, 1.1, 0.7, 0.8, 0.45, 0.6, 1.0]
+dabs = 32
+strokes = 8
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+yield_smooth_mm = true          # round 10: compare it with the stress averaged over 0.1 mm
+deposit_height = 1.0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8
+vignette = 0.0
+exposure = 0.72
+key_azimuth_deg = 270
+shading = 0.9
+bead_light = true               # round 10: the beads gather the lamp's light and cast shadows
+
+[render.studio]
+key_polar_deg = 60
+ring_radiance = 0.3
+ambient = 0.012
+key_soft = 0.35
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 7.0, 14.0, 19.95]
+
+[base]
+kind = "tones"
+ramp = ["black", "aubergine", "plum"]
+direction_deg = 20
+warp_mm = 1.2
+warp_scale_mm = 3.0
+field_mm = [1.0, 4.5]
+lined_share = 0.5
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+tone_weights = { black = 1.3, aubergine = 1.4, plum = 0.8 }
+accents = { inks = ["vermilion", "ivory", "saffron", "prussian"], weights = [0.3, 0.2, 0.2, 0.3], rate = 0.05 }
+seed = 11
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.3
+scale_mm = 2.5
+seed = 14
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 15
+
+[speckle]
+ink = "oxide"
+hosts = ["ivory", "aqua", "saffron"]
+density = 0.25
+cell_um = 150
+size_um = [10, 25]
+strength = 0.6
+
+[[drip]]
+t = 0.0
+at_mm = [10.0, 10.0]
+pattern = "drizzle"
+seed = 2
+film_mm = 0.6
+rate_mm3_s = 30
+path_mm = [[-9.4, -5.2], [-6.0, -3.6], [-2.6, -5.0], [1.2, -3.2], [5.6, -4.4], [6.4, -0.6], [2.0, 0.6], [-2.6, 0.2], [-6.0, 1.8], [-5.4, 4.8], [-1.6, 4.4], [2.6, 5.6], [6.0, 3.8], [9.4, 5.0]]
+times_s = [0.0, 0.2, 0.42, 0.66, 0.92, 1.06, 1.18, 1.3, 1.42, 1.56, 1.74, 1.98, 2.2, 2.4]
+
+[[drip]]
+t = 0.5
+at_mm = [10.0, 10.0]
+pattern = "drizzle"
+seed = 5
+rate_mm3_s = 9
+knife_mm = 40
+path_mm = [[7.0, -9.0], [5.4, -5.6], [1.6, -2.6], [-0.6, 1.2], [-3.6, 2.2], [-5.2, 5.6], [-8.6, 7.6]]
+duration_s = 0.75
+palette = { inks = ["ivory", "aqua", "saffron", "vermilion", "navy"], weights = [1.2, 0.9, 0.9, 0.6, 0.6], seed = 9 }
+
+[[bead]]
+t = 19.9
+at_mm = [14.2, 11.1]
+diameter_mm = 0.75
+
+[[bead]]
+t = 19.9
+at_mm = [5.8, 5.2]
+diameter_mm = 0.6
+
+[[bead]]
+t = 19.9
+at_mm = [11.1, 15]
+diameter_mm = 0.65
+
+[[bead]]
+t = 19.9
+at_mm = [16, 8.9]
+diameter_mm = 0.5
+
+[[bead]]
+t = 19.9
+at_mm = [8.2, 14.2]
+diameter_mm = 0.42
+
+[[bead]]
+t = 19.9
+at_mm = [3.7, 11.1]
+diameter_mm = 0.4
+
+[[bead]]
+t = 19.9
+at_mm = [5.4, 10.3]
+diameter_mm = 0.3
+
+[[bead]]
+t = 19.9
+at_mm = [13.4, 4.3]
+diameter_mm = 0.36
+
+[[bead]]
+t = 19.9
+at_mm = [7.9, 6.1]
+diameter_mm = 0.34
+
+[[bead]]
+t = 19.9
+at_mm = [15.6, 13.9]
+diameter_mm = 0.5
+
+[[bead]]
+t = 19.9
+at_mm = [15.2, 16.9]
+diameter_mm = 0.45
+
+[[bead]]
+t = 19.9
+at_mm = [3.4, 3.7]
+diameter_mm = 0.3
+
+[[render.grains]]
+ink = "oxide"
+hosts = { plum = 0.9, vermilion = 0.7 }
+cell_um = 16
+size_um = [6, 16]
+tint = 0.6
+strength = 0.85

@@ -1,0 +1,195 @@
+# Round 16: a wave over a low sun.  The wave is one coiled pour, let go by a knife that moved up and
+# over, so every line of the coil sweeps along with it; the sun, a pale drop, was there before.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 142
+fine_lines = true
+
+[paint]
+set = "paints/estuary.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+solver_quick = true             # the same solver, leaner
+cfl = 0.45                      # how far paint may move per time step, as a share of a cell
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 4
+exposure = 0.75
+key_azimuth_deg = 320           # light from the upper right: from 265 to 310 a steep slope mirrors the lamp as a pale patch
+shading = 0.9
+bead_light = true
+fine_smooth = 1.0               # sheets of paint thinner than a cell as even lines, not rows of beads
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[base]
+kind = "tones"
+direction_deg = 80
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 72
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[output]
+end_s = 3.2
+stills_s = [2.3, 2.7, 3.2]
+
+[[drip]]                        # the sun, low over the sea
+t = 0.2
+at_mm = [9.9, 8.9]
+diameter_mm = 2.3
+pattern = "stack"
+seed = 8
+count = 3
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { paints = ["cream", "straw"], weights = [0.8, 1.0], accents = ["tan"], accent_weights = [1.0], accent_dabs = 1, dabs = 7 }
+
+[[drip]]                        # the swell in front
+t = 0.35
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 81
+rate_mm3_s = 170
+knife_mm = 9
+runs_dry = 0.3
+film_mm = 1.0
+path_mm = [[-8.6, 5.4], [-3.4, 6.4], [2.6, 5.2], [9.0, 6.2]]
+duration_s = 0.45
+palette = { seed = 31 }
+paint = { paints = ["ink", "azure", "lagoon", "surf", "cream"], weights = [2.0, 1.4, 0.8, 0.5, 0.4], accents = ["cream", "coral"], accent_weights = [1.0, 0.5] }
+
+[[drip]]                        # the wave: a coiled pour drawn up and over
+t = 0.9
+at_mm = [2.6, 13.2]
+diameter_mm = 6.0
+pattern = "coil"
+seed = 21
+rate_mm3_s = 480
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+paint = { paints = ["ink", "azure", "lagoon", "surf", "cream"], weights = [1.7, 1.2, 0.9, 0.7, 1.1], accents = ["cream", "coral"], accent_weights = [1.0, 0.5], accent_dabs = 5, dabs = 26 }
+trail_mm = 14.0
+trail_deg = -62
+trail_turn_deg = 205
+trail_curl = 1.3
+trail_power = 3.0
+
+[[drip]]                        # a smaller one behind the swell
+t = 1.5
+at_mm = [13.6, 13.2]
+diameter_mm = 3.4
+pattern = "hang"
+seed = 12
+tip_toward_deg = 200
+round_ends = true
+palette = { seed = 9, strokes = 8 }
+paint = { paints = ["ink", "azure", "lagoon", "surf", "cream"], weights = [1.7, 1.2, 0.9, 0.7, 0.8], accents = ["cream", "coral"], accent_weights = [1.0, 0.5] }
+trail_mm = 3.0
+trail_deg = 190
+trail_turn_deg = 50
+trail_curl = 1.0
+
+[[drip]]                        # spray
+t = 1.95
+at_mm = [12.3, 4.0]
+diameter_mm = 0.9
+pattern = "hang"
+seed = 17
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 8, strokes = 9 }
+paint = { paints = ["cream", "surf"], weights = [1.0, 0.5], accents = ["azure"], accent_weights = [1.0], accent_dabs = 2, dabs = 7 }
+
+[[drip]]
+t = 2.0
+at_mm = [13.2, 5.4]
+diameter_mm = 0.55
+pattern = "stack"
+seed = 31
+count = 8
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { paints = ["cream", "surf"], weights = [1.0, 0.5], accents = ["azure"], accent_weights = [1.0], accent_dabs = 2, dabs = 7 }
+
+[[drip]]
+t = 2.05
+at_mm = [11.3, 2.9]
+diameter_mm = 0.5
+pattern = "hang"
+seed = 13
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 6 }
+paint = { paints = ["cream", "surf"], weights = [1.0, 0.5], accents = ["azure"], accent_weights = [1.0], accent_dabs = 2, dabs = 7 }
+
+[[drip]]
+t = 2.1
+at_mm = [13.4, 3.0]
+diameter_mm = 0.4
+pattern = "stack"
+seed = 32
+count = 8
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { paints = ["cream", "surf"], weights = [1.0, 0.5], accents = ["azure"], accent_weights = [1.0], accent_dabs = 2, dabs = 7 }

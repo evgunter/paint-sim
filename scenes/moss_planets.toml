@@ -1,0 +1,256 @@
+# Round 10: small drops of one paint each, falling on one another in the same spot.
+# Each clears its own footprint and pushes the older paint aside (the map of paper
+# marbling), so older drops survive as crescents, rings and threads between the
+# newer ones.  Every drop carries partly mixed paint, from another spot of the palette.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 112
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+umber = { base = "carbon_black", color = "#33231a", opacity = 0.95 }
+forest = { base = "phthalo_blue", color = "#17402f" }
+moss = { base = "hansa_yellow", color = "#6f7f2c" }
+sage = { base = "titanium_white", color = "#a9b58c", pearl = 0.3 }
+ivory = { base = "titanium_white", color = "#eee6cc", pearl = 0.4 }
+yellow = { base = "hansa_yellow", color = "#e8bd3a", pearl = 0.5 }
+rust = { base = "quin_magenta", color = "#8a3b1c" }
+jade = { base = "phthalo_blue", color = "#2c8b72", pearl = 0.35 }
+oxide = { base = "carbon_black", color = "#24140d", opacity = 0.95 }
+
+[palette]
+inks = ["black", "umber", "forest", "moss", "sage", "ivory", "yellow", "rust", "jade"]
+weights = [1.4, 1.1, 1.4, 0.8, 0.6, 0.9, 1.1, 0.7, 1.1]
+dabs = 30
+strokes = 10
+seed = 5
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 4
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+yield_smooth_mm = true          # round 10: compare it with the stress averaged over 0.1 mm
+deposit_height = 1.0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8
+vignette = 0.0
+exposure = 0.72
+key_azimuth_deg = 270
+shading = 0.9
+bead_light = true               # round 10: the beads gather the lamp's light and cast shadows
+
+[render.studio]
+key_polar_deg = 60
+ring_radiance = 0.3
+ambient = 0.012
+key_soft = 0.35
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 7.0, 14.0, 19.95]
+
+[base]
+kind = "tones"
+ramp = ["black", "umber", "forest", "moss", "sage"]
+direction_deg = 75
+warp_mm = 1.2
+warp_scale_mm = 3.0
+field_mm = [1.0, 4.5]
+lined_share = 0.5
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+tone_weights = { black = 1.5, umber = 1.8, forest = 1.3, moss = 0.35, sage = 0.12 }
+accents = { inks = ["yellow", "ivory", "rust"], weights = [0.35, 0.3, 0.35], rate = 0.05 }
+seed = 23
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.3
+scale_mm = 2.5
+seed = 26
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 27
+
+[speckle]
+ink = "oxide"
+hosts = ["ivory", "sage", "yellow"]
+density = 0.25
+cell_um = 150
+size_um = [10, 25]
+strength = 0.6
+
+[[drip]]
+t = 0.0
+at_mm = [6.6, 7.6]
+diameter_mm = 4.5
+pattern = "stack"
+count = 39
+mixed = 1.0
+uneven = 1.1
+seed = 1
+
+[[drip]]
+t = 0.3
+at_mm = [13.8, 12.4]
+diameter_mm = 3.9
+pattern = "stack"
+count = 29
+mixed = 1.0
+uneven = 1.1
+seed = 2
+
+[[drip]]
+t = 0.6
+at_mm = [13.4, 5.2]
+diameter_mm = 3.0
+pattern = "stack"
+count = 19
+mixed = 1.0
+uneven = 1.1
+seed = 3
+
+[[drip]]
+t = 0.9
+at_mm = [5.6, 15.0]
+diameter_mm = 2.7
+pattern = "stack"
+count = 15
+mixed = 1.0
+uneven = 1.1
+seed = 4
+
+[[drip]]
+t = 1.2
+at_mm = [9.9, 16.6]
+diameter_mm = 1.7
+pattern = "stack"
+count = 7
+mixed = 1.0
+uneven = 1.1
+seed = 5
+
+[[drip]]
+t = 1.4
+at_mm = [10.1, 3.4]
+diameter_mm = 1.5
+pattern = "stack"
+count = 6
+mixed = 1.0
+uneven = 1.1
+seed = 6
+
+[[drip]]
+t = 1.6
+at_mm = [16.8, 8.2]
+diameter_mm = 1.3
+pattern = "stack"
+count = 5
+mixed = 1.0
+uneven = 1.1
+seed = 7
+
+[[bead]]
+t = 19.9
+at_mm = [7.4, 6.7]
+diameter_mm = 0.8
+
+[[bead]]
+t = 19.9
+at_mm = [4.6, 4.1]
+diameter_mm = 0.5
+
+[[bead]]
+t = 19.9
+at_mm = [9.1, 8.1]
+diameter_mm = 0.42
+
+[[bead]]
+t = 19.9
+at_mm = [10.4, 9.9]
+diameter_mm = 0.4
+
+[[bead]]
+t = 19.9
+at_mm = [4.4, 11.6]
+diameter_mm = 0.34
+
+[[bead]]
+t = 19.9
+at_mm = [12.7, 12.3]
+diameter_mm = 0.7
+
+[[bead]]
+t = 19.9
+at_mm = [14.8, 10.8]
+diameter_mm = 0.36
+
+[[bead]]
+t = 19.9
+at_mm = [7.6, 13.4]
+diameter_mm = 0.6
+
+[[bead]]
+t = 19.9
+at_mm = [9.5, 12.7]
+diameter_mm = 0.45
+
+[[bead]]
+t = 19.9
+at_mm = [15.2, 4.4]
+diameter_mm = 0.55
+
+[[bead]]
+t = 19.9
+at_mm = [13.4, 3.7]
+diameter_mm = 0.3
+
+[[bead]]
+t = 19.9
+at_mm = [4.8, 15.4]
+diameter_mm = 0.45
+
+[[bead]]
+t = 19.9
+at_mm = [10.3, 16]
+diameter_mm = 0.4
+
+[[render.grains]]
+ink = "oxide"
+hosts = { rust = 0.9, moss = 0.45 }
+cell_um = 16
+size_um = [6, 16]
+tint = 0.6
+strength = 0.85
+
+[[render.grains]]
+ink = "oxide"
+hosts = { ivory = 0.03, sage = 0.08, yellow = 0.05 }
+cell_um = 30
+size_um = [8, 18]
+strength = 0.8

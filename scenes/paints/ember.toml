@@ -1,0 +1,24 @@
+like = "bright.toml"            # black, slate and steel blue against amber, red, brown and bone
+
+[paints]
+graphite = { black = 0.52, cobalt = 0.28, white = 0.1, bronze = 0.1 }
+steel = { blue = 0.34, white = 0.28, cobalt = 0.24, bronze = 0.07, umber = 0.05, black = 0.025 }
+bone = { white = 0.9, ochre = 0.05, bluedust = 0.03, bronze = 0.02 }
+sandstone = { white = 0.44, ochre = 0.36, umber = 0.1, bluedust = 0.07, black = 0.03 }
+amber = { orange = 0.52, gold = 0.34, bluedust = 0.08, bronze = 0.06 }
+bark = { umber = 0.68, ochre = 0.16, black = 0.06, bluedust = 0.06, orange = 0.04, blue = 0.02 }
+
+[palette]
+paints = ["soot", "graphite", "steel", "bone", "sandstone", "amber", "flame", "bark"]
+weights = [2.2, 1.2, 1.0, 1.1, 1.0, 0.8, 1.1, 1.0]
+accents = ["turq", "gold", "rose"]
+accent_weights = [1.0, 0.8, 0.5]
+accent_dabs = 3
+accent_size = 0.55
+blend_um = 12
+seed = 21
+
+[base]
+ramp = ["soot", "graphite", "bark", "steel", "sandstone"]
+tone_weights = { soot = 2.0, graphite = 1.3, bark = 0.9, steel = 0.6, sandstone = 0.4 }
+accents = { inks = ["bone", "flame", "amber"], weights = [0.55, 0.25, 0.2], rate = 0.08 }

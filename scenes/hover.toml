@@ -1,0 +1,73 @@
+# Round 3, stacked drops.  The knife hovers over a few spots and keeps dripping:
+# each spot gets a train of drips, each smaller than the one before, landing on
+# or beside the first (and thin threads behind them break into satellites).
+# The knife drifts slowly, so the drips skid only a little.  Equal surface
+# tensions; flow aid sprayed on in small drops as the ink starts to set.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 23
+
+[inks]
+blue = { base = "phthalo_blue" }
+magenta = { base = "quin_magenta" }
+yellow = { base = "hansa_yellow" }
+white = { base = "titanium_white" }
+black = { base = "carbon_black", opacity = 1.0 }
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0      # equal surface tensions
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+
+[base]
+puddles = 22
+weights = { blue = 0.26, magenta = 0.26, yellow = 0.22, white = 0.16, black = 0.10 }
+softness_mm = 0.45
+warp_mm = 1.0
+
+[[stroke]]
+kind = "knife"
+direction_deg = 75
+travel_mm = 6.0
+lane_mm = 0.45
+contrast = 0.7
+
+[drips]
+count = 4                       # spots the knife hovers over
+diameter_mm = [1.5, 2.1]        # the first drip at each spot
+height_mm = 30
+times_s = [0.0, 1.4]
+region_mm = [5.5, 14.5, 5.5, 14.5]
+stripes = [2, 4]
+ink_weights = [0.28, 0.28, 0.22, 0.14, 0.08]   # blue, magenta, yellow, white, black
+slide_speed_m_s = [0.05, 0.25]  # a slow drift
+train = [3, 5]                  # drips per spot
+train_shrink = [0.55, 0.85]
+train_gap_s = [0.08, 0.45]
+train_scatter_mm = 0.2
+
+[flow_aid]
+sigma_mN = 38.0                 # diluted flow aid
+count = 24                      # sprayed drops in all
+bursts = 3
+times_s = [5.0, 6.0]
+diameter_mm = [0.12, 0.4]       # log-uniform: mostly small
+region_mm = [2.5, 17.5, 2.5, 17.5]
+
+[render]
+substrate = "white"
+opacity = 0.8
+upsample = 4
+f_number = 8.0
+vignette = 0.0
+
+[output]
+end_s = 14.0
+stills_s = [4.9, 7.0, 14.0]

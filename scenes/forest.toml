@@ -1,0 +1,97 @@
+# Round 6: greens and dark browns with yellow highlights, on a pre-blended base.
+# Before the drips, the inks were laid down in bands and the joins worked with the
+# knife ([base] kind = "bands"): the surface grades from one ink into the next, and
+# the knife dragged across the bands streaks every blend into striations.  Colour
+# rides on material maps (fine lines), the lighter inks carry pearl, and the drips
+# fan out as in pearl_fans.toml.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 141
+fine_lines = true
+
+[inks]
+bark = { base = "carbon_black", color = "#3a2416", opacity = 0.95 }      # dark brown
+olive = { base = "quin_magenta", color = "#4e5523", pearl = 0.15 }       # olive
+forest = { base = "phthalo_blue", color = "#173424", pearl = 0.1 }       # deep green
+teal = { base = "phthalo_blue", color = "#21574c", pearl = 0.25 }        # blue-green
+sap = { base = "hansa_yellow", color = "#3f6c33", pearl = 0.3 }          # sap green
+sage = { base = "titanium_white", color = "#829d69", pearl = 0.5 }       # sage
+yellow = { base = "hansa_yellow", color = "#e0b12e", pearl = 0.35 }      # yellow highlight
+straw = { base = "titanium_white", color = "#eadfa4", pearl = 0.8 }      # pale straw
+black = { base = "carbon_black", opacity = 1.0 }
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+
+[base]
+kind = "bands"                  # inks laid in bands, joins partly blended (see scenes/README.md)
+order = ["straw", "yellow", "sage", "sap", "olive", "bark", "forest", "teal"]   # a ramp: neighbours blend
+weights = { straw = 0.35, yellow = 0.5, sage = 0.7, sap = 0.9, olive = 1.0, bark = 1.4, forest = 1.2, teal = 0.9 }
+band_mm = 2.2                   # mean band width (times each ink's weight)
+band_jitter = 0.5
+blend_mm = [0.6, 1.6]           # half-width of a blended join (capped at 0.45 of the narrower band)
+sharp_share = 0.15              # joins left sharp
+direction_deg = 70              # the bands run across this direction
+warp_mm = 1.5
+warp_scale_mm = 2.5
+persist = 0.9                   # the walk along the ramp keeps going this way, mostly
+seed = 1                        # which layout of bands (the drips keep theirs)
+accents = { inks = ["black", "bark", "straw"], weights = [0.6, 0.25, 0.15], share = 0.12, puddles = 70, softness_mm = 0.12, warp_mm = 0.8 }
+
+[[stroke]]
+kind = "knife"
+direction_deg = 140             # dragged along the bands at a slant: graded streaks
+travel_mm = 6.0
+lane_mm = 0.15
+contrast = 0.85
+hairline_mm = 0.02              # much finer lanes on top
+hairline_contrast = 0.1
+
+[[stroke]]
+kind = "knife"
+direction_deg = 15
+travel_mm = 1.2
+lane_mm = 2.5                   # broad, gentle waves
+contrast = 0.6
+
+[drips]
+count = 3
+diameter_mm = [1.8, 2.6]
+height_mm = 30
+times_s = [0.0, 1.4]
+path_mm = [[5.5, 13.5], [10.0, 9.5], [14.5, 6.5]]   # the knife moving across, dripping
+jitter_mm = 0.8
+stripes = [4, 6]
+inks = ["bark", "forest", "teal", "sap", "sage", "yellow", "straw", "black"]
+ink_weights = [0.17, 0.14, 0.12, 0.14, 0.12, 0.12, 0.09, 0.10]   # yellow and straw as highlights
+slide_speed_m_s = [0.05, 0.3]
+train = [2, 4]
+train_shrink = [0.45, 0.75]
+train_gap_s = [0.08, 0.4]
+train_scatter_mm = 0.35
+pattern = "fan"
+apex_offset = [0.0, 0.65]
+fan_repeats = [3, 6]
+fan_twist = 0.6
+fan_streaks = 1.2
+fan_blend = 0.35                # joins between stripes already partly blended on the knife
+
+[render]
+substrate = "white"
+opacity = 0.85
+upsample = 4
+f_number = 8.0
+vignette = 0.0
+
+[output]
+end_s = 14.0
+stills_s = [4.9, 7.0, 14.0]

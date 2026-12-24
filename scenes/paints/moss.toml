@@ -1,0 +1,52 @@
+like = "base.toml"              # greens, dark brown and black; yellow, turquoise and cream lights
+
+[inks]
+black = { base = "carbon_black", color = "#100d0c", opacity = 1.0 }
+white = { base = "titanium_white", color = "#ece2d0", pearl = 0.12 }
+umber = { base = "hansa_yellow", color = "#4a3420" }
+ochre = { base = "hansa_yellow", color = "#b9904f", pearl = 0.3 }
+blue = { base = "phthalo_blue", color = "#3f6585" }
+red = { base = "quin_magenta", color = "#b5382c" }
+turq = { base = "phthalo_blue", color = "#36a8b8" }
+moss = { base = "hansa_yellow", color = "#4d5a24" }
+pine = { base = "phthalo_blue", color = "#1c4238" }
+gold = { base = "hansa_yellow", color = "#d9a62c", pearl = 0.4 }
+
+[paints]
+soot = { black = 0.92, umber = 0.05, gold = 0.03, ochre = 0.02 }
+bark = { umber = 0.66, black = 0.24, ochre = 0.1, blue = 0.02 }
+fern = { moss = 0.72, black = 0.1, ochre = 0.1, white = 0.08 }
+fir = { pine = 0.74, black = 0.16, moss = 0.1 }
+sage = { white = 0.38, moss = 0.3, blue = 0.18, umber = 0.1, black = 0.04 }
+straw = { ochre = 0.5, white = 0.36, moss = 0.09, black = 0.05 }
+bone = { white = 0.92, ochre = 0.06, black = 0.02 }
+
+[palette]
+paints = ["soot", "fir", "fern", "sage", "bone", "straw", "bark"]
+weights = [1.7, 1.3, 1.3, 0.9, 0.7, 1.0, 1.4]
+accents = ["gold", "turq", "white", "red"]
+accent_weights = [1.3, 0.6, 0.8, 0.5]
+accent_dabs = 6
+drift = 0.9
+seed = 7
+
+[base]
+ramp = ["soot", "fir", "bark", "fern", "sage", "straw"]
+tone_weights = { soot = 1.7, fir = 1.2, bark = 1.1, fern = 0.7, sage = 0.3, straw = 0.2 }
+accents = { inks = ["bone", "gold", "turq"], weights = [0.5, 0.35, 0.15], rate = 0.07 }
+drift = 0.6
+
+[particles]
+stray_um = 14
+floc_um = 6
+patchy = 0.7
+black = { coarse = 0.3, size_um = [8, 34], tilt = 0.5 }
+white = { coarse = 0.08, size_um = [6, 16], tilt = 0.5 }
+umber = { coarse = 0.2, size_um = [8, 28], tilt = 0.5 }
+ochre = { coarse = 0.2, size_um = [6, 18], tilt = 0.5 }
+blue = { coarse = 0.05, size_um = [6, 16], tilt = 0.5 }
+red = { coarse = 0.15, size_um = [6, 20], tilt = 0.5 }
+turq = { coarse = 0.1, size_um = [6, 16], tilt = 0.5 }
+moss = { coarse = 0.08, size_um = [6, 20], tilt = 0.5 }
+pine = { coarse = 0.05, size_um = [6, 16], tilt = 0.5 }
+gold = { coarse = 0.3, size_um = [6, 18], tilt = 0.5 }

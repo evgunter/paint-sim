@@ -1,0 +1,173 @@
+# Round 14: a photo of a sunset as the starting configuration of paint.  The picture is the
+# wet film on the canvas; a knife is pulled through it once or twice; then a few drops land,
+# each lifted off a palette with the same picture on it.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 141
+fine_lines = true
+
+[paint]
+set = "paints/sunset.toml"
+
+[paint.picture]
+file = "photo.jpg"              # in this folder; put a photo of your own beside it and name it here
+on = ["ground", "palette"]
+crop = [0.0, 0.0, 1.0, 1.0]
+ground_mm = 20.0
+ground_at_mm = [6.0, 9.0]
+palette_mm = 34               # on the palette mostly its sky
+palette_at_mm = [-3.4, 3.6]
+lilac_deg = 20                  # its blues turned toward lilac: in the shade they drift back
+sheen = 0.15                    # less pearl: on level paint it shows as pale scratches
+
+[palette]
+dabs = 28
+strokes = 5
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+cfl = 0.45                      # how far paint may move per time step, as a share of a cell
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 5
+f_number = 8.0
+focus_stack = 8
+exposure = 0.75
+key_azimuth_deg = 265
+shading = 0.9
+bead_light = true
+fine_smooth = 1.0               # sheets of paint thinner than a cell as even lines, not rows of beads
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[output]
+end_s = 3.2
+stills_s = [3.2]
+
+[base]                          # what would lie there without the picture
+kind = "tones"
+direction_deg = 115
+ridge = 0.05
+seed = 71
+
+[[stroke]]                      # one pull of the knife, from the trees up into the sky
+kind = "knife"
+direction_deg = -35
+travel_mm = 2.4
+lane_mm = 0.4
+width_mm = 6.0
+center_mm = [7.0, 8.0]
+contrast = 0.7
+hairline_mm = 0.03
+hairline_contrast = 0.25
+
+[[stroke]]                      # then its tip turned in the wet paint
+kind = "swirl"
+center_mm = [7.6, 8.2]
+radius_mm = 2.8
+angle_deg = 240
+
+[[stroke]]                      # (nothing by hand is quite even)
+kind = "stir"
+travel_mm = 0.4
+scale_mm = 2.0
+seed = 8
+
+[[drip]]                        # a ribbon along the foot of the hill
+t = 0.2
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 81
+rate_mm3_s = 110
+knife_mm = 12
+runs_dry = 0.4
+film_mm = 1.0
+path_mm = [[-7.6, 8.2], [-4.2, 4.6], [0.4, 5.4], [4.0, 3.9], [8.6, 5.0]]
+duration_s = 0.5
+palette = { seed = 31 }
+paint = { picture_mm = 150, picture_at_mm = [-45.0, -6.0] }    # lifted where the horizon glows
+
+[[drip]]                        # a lobe off the left edge
+t = 0.7
+at_mm = [2.4, 10.6]
+diameter_mm = 3.4
+pattern = "stack"
+seed = 5
+count = 6
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+paint = { picture_mm = 46, picture_at_mm = [-5.5, 2.8] }
+
+[[drip]]                        # one high in the sky
+t = 1.1
+at_mm = [12.8, 3.8]
+diameter_mm = 2.4
+pattern = "coil"
+seed = 21
+rate_mm3_s = 260
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+
+[[drip]]                        # one into the ribbon
+t = 1.5
+at_mm = [10.6, 12.8]
+diameter_mm = 2.0
+pattern = "hang"
+seed = 12
+tip_toward_deg = 250
+round_ends = true
+palette = { seed = 9, strokes = 8 }
+paint = { picture_mm = 50, picture_at_mm = [-5.0, 0.0] }
+
+[[drip]]                        # small ones: on the horizon
+t = 2.1
+at_mm = [12.9, 9.5]
+diameter_mm = 0.9
+pattern = "coil"
+seed = 21
+rate_mm3_s = 200
+runs_dry = 0.5
+film_mm = 0.3
+palette = { seed = 9, strokes = 9 }
+
+[[drip]]                        # and the sun, in the hollow of the curl
+t = 2.2
+at_mm = [8.7, 9.1]
+diameter_mm = 0.85
+pattern = "hang"
+seed = 17
+tip_toward_deg = 140
+round_ends = true
+palette = { seed = 8, strokes = 9 }
+paint = { picture_mm = 420, picture_at_mm = [-126.0, -19.8] }

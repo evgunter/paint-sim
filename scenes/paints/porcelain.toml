@@ -1,0 +1,44 @@
+like = "bright.toml"            # near-white, periwinkle and cobalt with bronze brown on deep indigo; garnet, a hard red, cyan (after the second reference photo)
+
+[inks]
+white = { color = "#f1efeb" }
+navy = { color = "#1b1a72" }
+cobalt = { color = "#2453b8" }
+red = { color = "#d62a16" }
+pepper = { base = "carbon_black", opacity = 1.0, color = "#222222" }    # comes only as particles: a grey here is white paint with dark grains in it
+
+[paints]
+abyss = { navy = 0.8, violet = 0.09, cobalt = 0.05, bronze = 0.04, bluedust = 0.02 }
+night = { black = 0.6, navy = 0.3, bronze = 0.05, bluedust = 0.05 }
+porcelain = { white = 0.975, bronze = 0.01, pepper = 0.01, bluedust = 0.005 }
+fog = { white = 0.86, pepper = 0.07, bronze = 0.05, bluedust = 0.02 }
+periwinkle = { white = 0.6, cobalt = 0.24, violet = 0.09, bluedust = 0.04, pepper = 0.03 }
+sky = { cobalt = 0.36, white = 0.4, turq = 0.16, chalk = 0.04, bronze = 0.02, pepper = 0.02 }
+royal = { cobalt = 0.82, violet = 0.07, bronze = 0.05, navy = 0.03, chalk = 0.03 }
+lagoon = { turq = 0.66, white = 0.21, cobalt = 0.06, chalk = 0.04, bronze = 0.03 }
+bronzed = { umber = 0.54, bronze = 0.24, ochre = 0.14, pepper = 0.04, bluedust = 0.04 }
+taupe = { white = 0.72, bronze = 0.15, pepper = 0.06, umber = 0.04, bluedust = 0.03 }
+signal = { red = 0.94, orange = 0.02, bronze = 0.025, bluedust = 0.015 }
+garnet = { red = 0.5, violet = 0.2, umber = 0.14, black = 0.08, bronze = 0.05, bluedust = 0.03 }
+rosewood = { pink = 0.6, white = 0.16, violet = 0.12, pepper = 0.06, bluedust = 0.06 }
+
+[palette]
+paints = ["abyss", "night", "porcelain", "periwinkle", "sky", "royal", "bronzed", "taupe", "garnet"]
+weights = [1.6, 1.0, 1.7, 0.7, 0.8, 0.8, 1.0, 0.7, 0.8]
+accents = ["signal", "lagoon", "rosewood"]
+accent_weights = [1.4, 1.0, 0.5]
+accent_dabs = 5
+accent_size = 0.7
+blend_um = 14
+seed = 5
+
+[base]
+ramp = ["night", "abyss", "royal", "bronzed", "taupe"]
+tone_weights = { night = 1.1, abyss = 2.4, royal = 0.5, bronzed = 0.8, taupe = 0.25 }
+accents = { inks = ["porcelain", "lagoon", "signal"], weights = [0.5, 0.3, 0.2], rate = 0.07 }
+
+[particles]
+pepper = { coarse = 1.0, size_um = [6, 22], tilt = 0.5 }
+
+[render]
+exposure_times = 1.55           # white paint has to come out white

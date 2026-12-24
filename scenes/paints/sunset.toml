@@ -1,0 +1,55 @@
+# Sunset: a yellow and lavender evening sky behind black trees (round 14).  The lavender is a
+# gray-blue one, a little less blue than the sky it was measured from, and stops short of
+# purple; then haze, cream, a clear yellow, honey, a thread of burnt orange, and near-black.
+# The paints stand in the order of the sky, so dabs grade the way it does.  Recipes were
+# fitted to the colours the paints should show once lit, grain included; the pigments sun,
+# lilac and slate are made up for it.
+like = "bright.toml"
+
+[inks]
+white = { pearl = 0.2 }
+sun = { base = "hansa_yellow", color = "#f3d941", pearl = 0.2 }
+lilac = { base = "quin_magenta", color = "#9d84b0", pearl = 0.15 }
+slate = { base = "phthalo_blue", color = "#6b7896" }
+pepper = { base = "carbon_black", opacity = 1.0, color = "#222222" }    # comes only as particles
+
+[paints]                        # the sky from the top down, then the trees
+dusk = { lilac = 0.73, navy = 0.12, black = 0.1, bronze = 0.03, bluedust = 0.02 }
+lavender = { lilac = 0.4, slate = 0.27, white = 0.25, bronze = 0.03, bluedust = 0.02, chalk = 0.02, pepper = 0.015 }
+haze = { white = 0.79, lilac = 0.13, cobalt = 0.029, bronze = 0.025, bluedust = 0.015, pepper = 0.01 }
+cream = { white = 0.88, sun = 0.073, bronze = 0.025, lilac = 0.015, bluedust = 0.01 }
+sunlight = { sun = 0.59, white = 0.38, bronze = 0.018, bluedust = 0.01 }
+honey = { gold = 0.46, white = 0.3, sun = 0.19, bronze = 0.04, bluedust = 0.015 }
+bark = { black = 0.58, ochre = 0.24, umber = 0.12, bronze = 0.05, bluedust = 0.015 }
+night = { black = 0.85, umber = 0.05, lilac = 0.05, bronze = 0.035, bluedust = 0.015 }
+cloud = { lilac = 0.45, slate = 0.23, white = 0.14, umber = 0.1, bronze = 0.04, bluedust = 0.02, black = 0.019 }
+ember = { sun = 0.63, red = 0.31, bronze = 0.04, bluedust = 0.02 }
+
+[palette]
+paints = ["dusk", "lavender", "haze", "cream", "sunlight", "honey", "bark", "night"]
+weights = [1.0, 2.0, 0.9, 0.9, 1.3, 0.45, 0.45, 1.8]
+accents = ["ember", "white", "cloud"]
+accent_weights = [1.2, 0.8, 0.6]
+accent_dabs = 4
+accent_size = 0.6
+drift = 0.95                    # far enough to grade from one part of the sky into the next
+blend_um = 16
+seed = 3
+
+[base]
+ramp = ["night", "bark", "dusk", "lavender", "haze"]
+tone_weights = { night = 2.2, bark = 0.4, dusk = 1.2, lavender = 0.9, haze = 0.2 }
+accents = { inks = ["sunlight", "cream", "ember"], weights = [0.55, 0.35, 0.1], rate = 0.07 }
+
+[particles]
+sun = { coarse = 0.12, size_um = [6, 18], tilt = 0.5 }
+lilac = { coarse = 0.1, size_um = [6, 16], tilt = 0.5 }
+slate = { coarse = 0.08, size_um = [6, 18], tilt = 0.5 }
+pepper = { coarse = 1.0, size_um = [6, 22], tilt = 0.5 }
+
+[render]
+exposure_times = 1.65
+
+[picture]                       # what a photo is mixed from when it is laid out in these paints
+pigments = ["white", "black", "slate", "lilac", "navy", "sun", "gold", "orange", "umber", "ochre"]
+dust = { bronze = 0.03, bluedust = 0.015, pepper = 0.01 }

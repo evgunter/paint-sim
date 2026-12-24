@@ -1,0 +1,25 @@
+like = "bright.toml"            # violet and deep blue against orange, red and bone; small turquoise lights
+
+[paints]
+iris = { violet = 0.46, cobalt = 0.4, rose = 0.06, bronze = 0.05, chalk = 0.03 }
+plum = { violet = 0.68, rose = 0.2, bronze = 0.05, black = 0.04, chalk = 0.03 }
+wine = { red = 0.46, rose = 0.24, violet = 0.22, bluedust = 0.08 }
+rust = { orange = 0.5, red = 0.22, umber = 0.18, bluedust = 0.06, chalk = 0.04 }
+bone = { white = 0.9, ochre = 0.05, bluedust = 0.03, bronze = 0.02 }
+ash = { white = 0.56, umber = 0.2, violet = 0.13, bronze = 0.08, black = 0.03 }
+
+[palette]
+paints = ["soot", "ink", "iris", "plum", "wine", "flame", "rust", "bone", "ash"]
+weights = [1.7, 1.2, 1.2, 0.9, 1.0, 0.8, 0.9, 1.1, 0.8]
+accents = ["turq", "white", "gold"]
+accent_weights = [1.0, 1.0, 0.7]
+accent_dabs = 4
+accent_size = 0.6
+blend_um = 14
+shuffle = 0.7
+seed = 12
+
+[base]
+ramp = ["soot", "ink", "iris", "plum", "rust", "ash"]
+tone_weights = { soot = 1.8, ink = 1.5, iris = 0.9, plum = 0.6, rust = 0.5, ash = 0.3 }
+accents = { inks = ["bone", "flame", "turq"], weights = [0.55, 0.3, 0.15], rate = 0.08 }

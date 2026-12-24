@@ -1,0 +1,189 @@
+# Round 16: a ribbon and four big drops, then one turn of the knife through all of it while it is still
+# wet (a quarter of a second after the last of them lands).  An orange drop lands in the eye, two small ones beside it.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 143
+fine_lines = true
+
+[paint]
+set = "paints/dusk.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+solver_quick = true             # the same solver, leaner
+cfl = 0.45                      # how far paint may move per time step, as a share of a cell
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 4
+exposure = 0.75
+key_azimuth_deg = 265
+shading = 0.9
+bead_light = true
+fine_smooth = 1.0               # sheets of paint thinner than a cell as even lines, not rows of beads
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[base]
+kind = "tones"
+direction_deg = 60
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 73
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[output]
+end_s = 3.2
+stills_s = [2.3, 2.7, 3.2]
+
+[[drip]]                        # a ribbon across
+t = 0.2
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 81
+rate_mm3_s = 170
+knife_mm = 9
+runs_dry = 0.3
+film_mm = 1.0
+path_mm = [[-8.8, -5.2], [-3.2, -2.4], [2.2, 0.8], [8.8, 3.0]]
+duration_s = 0.5
+palette = { seed = 31 }
+
+[[drip]]                        # a dark lobe
+t = 0.6
+at_mm = [4.2, 11.4]
+diameter_mm = 5.4
+pattern = "stack"
+seed = 5
+count = 7
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { tone = -0.4, dabs = 12 }
+
+[[drip]]
+t = 0.9
+at_mm = [11.8, 4.2]
+diameter_mm = 4.4
+pattern = "coil"
+seed = 21
+rate_mm3_s = 400
+runs_dry = 0.5
+film_mm = 0.45
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+
+[[drip]]
+t = 1.2
+at_mm = [11.2, 12.2]
+diameter_mm = 3.6
+pattern = "hang"
+seed = 11
+tip_toward_deg = 250
+round_ends = true
+palette = { seed = 6 }
+paint = { dabs = 14 }
+
+[[drip]]
+t = 1.35
+at_mm = [4.4, 4.4]
+diameter_mm = 2.6
+pattern = "hang"
+seed = 12
+tip_toward_deg = 100
+round_ends = true
+palette = { seed = 6 }
+
+[[tool]]                        # one turn of the knife through all of it
+t = 1.6
+kind = "swirl"
+center_mm = [8.8, 7.6]
+radius_mm = 4.2
+angle_deg = 230
+depth_exponent = 0.6
+
+[[drip]]                        # and an orange drop in the eye
+t = 2.0
+at_mm = [8.9, 7.5]
+diameter_mm = 1.8
+pattern = "stack"
+seed = 8
+count = 4
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 6 }
+paint = { tone = 0.9, dabs = 9 }
+
+[[drip]]
+t = 2.15
+at_mm = [12.6, 8.8]
+diameter_mm = 1.1
+pattern = "hang"
+seed = 17
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 8, strokes = 9 }
+
+[[drip]]
+t = 2.2
+at_mm = [5.4, 8.0]
+diameter_mm = 0.8
+pattern = "stack"
+seed = 31
+count = 14
+mixed = 1.0
+uneven = 0.9
+scatter = 0.35
+palette = { seed = 9, strokes = 9 }

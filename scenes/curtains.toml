@@ -1,0 +1,176 @@
+# Round 13 shape study: bands of thin paint poured down the picture, which part round two
+# large drops, and a few small ones.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 134
+fine_lines = true
+
+[paint]
+set = "paints/dusk.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 5
+f_number = 8.0
+focus_stack = 8
+exposure = 0.75
+key_azimuth_deg = 265
+shading = 0.9
+bead_light = true
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[output]
+end_s = 3.2
+stills_s = [3.2]
+
+[base]
+kind = "tones"
+direction_deg = 95
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 71
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[[drip]]                        # three bands of paint, poured down the picture
+t = 0.1
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 81
+rate_mm3_s = 170
+knife_mm = 14
+runs_dry = 0.3
+film_mm = 1.4
+path_mm = [[-4.4, -8.6], [-3.8, -4.2], [-5.2, 0.4], [-3.6, 4.6], [-4.4, 8.6]]
+duration_s = 0.7
+palette = { seed = 31 }
+
+[[drip]]
+t = 0.3
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 58
+rate_mm3_s = 110
+knife_mm = 14
+runs_dry = 0.3
+film_mm = 1.4
+path_mm = [[0.8, -8.6], [1.6, -4.4], [-0.6, 0.0], [1.4, 4.2], [0.2, 8.6]]
+duration_s = 0.55
+palette = { seed = 9 }
+paint = { tone = 0.7, dabs = 16 }
+
+[[drip]]
+t = 0.5
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 66
+rate_mm3_s = 150
+knife_mm = 14
+runs_dry = 0.3
+film_mm = 1.2
+path_mm = [[5.0, -8.6], [4.2, -3.6], [5.8, 1.0], [4.4, 5.2], [5.4, 8.6]]
+duration_s = 0.65
+palette = { seed = 4 }
+
+[[drip]]                        # a large drop between the first two
+t = 1.3
+at_mm = [5.8, 5.6]
+diameter_mm = 4.4
+pattern = "hang"
+seed = 11
+tip_toward_deg = 300
+round_ends = true
+palette = { seed = 6 }
+
+[[drip]]                        # and one between the others
+t = 1.6
+at_mm = [10.8, 10.2]
+diameter_mm = 3.8
+pattern = "coil"
+seed = 21
+rate_mm3_s = 300
+runs_dry = 0.5
+film_mm = 0.45
+wander_mm = 1.0
+feed_wander_mm = 2.5
+palette = { seed = 4 }
+
+[[drip]]
+t = 1.9
+at_mm = [9.8, 4.4]
+diameter_mm = 1.7
+pattern = "dollop"
+seed = 42
+heading_deg = 120
+palette = { seed = 8 }
+
+[[drip]]
+t = 2.1
+at_mm = [4.4, 10.8]
+diameter_mm = 1.3
+pattern = "hang"
+seed = 13
+tip_toward_deg = 100
+round_ends = true
+palette = { seed = 6 }
+
+[[drip]]
+t = 2.2
+at_mm = [7.6, 8.6]
+diameter_mm = 0.8
+pattern = "hang"
+seed = 17
+tip_toward_deg = 140
+round_ends = true
+palette = { seed = 8 }

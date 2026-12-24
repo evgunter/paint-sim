@@ -1,0 +1,79 @@
+# Round 4: the partial-coalescence regime.  The hover piece again (same seed,
+# spots, sizes and inks), but the inks are 10x runnier than in the prints and
+# the knife is held ~2 mm above the surface, so drips land at ~0.19 m/s.
+# A drip whose Ohnesorge number is low enough coalesces only partly and leaves a
+# smaller daughter that lands back on it a few ms later (a cascade).  The
+# Basilisk runs (basilisk/pc-*) say none does here: at 10x runnier drips of
+# 1.5-2.1 mm merge completely, and even ink straight from the bottle, which
+# does leave daughters on a 1 mm pool, merges completely on a 0.3 mm layer.
+# The cascade stays on so that a deeper film_mm, or force = true, shows it.
+# No spray.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 23
+
+[inks]
+blue = { base = "phthalo_blue" }
+magenta = { base = "quin_magenta" }
+yellow = { base = "hansa_yellow" }
+white = { base = "titanium_white" }
+black = { base = "carbon_black", opacity = 1.0 }
+
+[physics]
+viscosity_scale = 3.0     # 10x runnier than the prints' x30
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+
+[base]
+puddles = 22
+weights = { blue = 0.26, magenta = 0.26, yellow = 0.22, white = 0.16, black = 0.10 }
+softness_mm = 0.45
+warp_mm = 1.0
+
+[[stroke]]
+kind = "knife"
+direction_deg = 75
+travel_mm = 6.0
+lane_mm = 0.45
+contrast = 0.7
+
+[drips]
+count = 4
+diameter_mm = [1.5, 2.1]
+height_mm = 1.8                 # lands at ~0.19 m/s, 4x slower than from 3 cm
+times_s = [0.0, 1.4]
+region_mm = [5.5, 14.5, 5.5, 14.5]
+stripes = [2, 4]
+ink_weights = [0.28, 0.28, 0.22, 0.14, 0.08]
+slide_speed_m_s = [0.05, 0.25]
+train = [3, 5]
+train_shrink = [0.55, 0.85]
+train_gap_s = [0.08, 0.45]
+train_scatter_mm = 0.2
+cascade = { max = 4 }           # thresholds and sizes from inksim/materials.py
+
+[flow_aid]                      # loaded but never sprayed (it lands after the end), so the
+sigma_mN = 38.0                 # random draws, and so the layout, match the hover piece
+count = 24
+bursts = 3
+times_s = [100.0, 101.0]
+diameter_mm = [0.12, 0.4]
+region_mm = [2.5, 17.5, 2.5, 17.5]
+
+[render]
+substrate = "white"
+opacity = 0.8
+upsample = 4
+f_number = 8.0
+vignette = 0.0
+
+[output]
+end_s = 20.0
+stills_s = [4.9, 7.0, 14.0, 20.0]

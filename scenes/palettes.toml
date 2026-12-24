@@ -1,0 +1,67 @@
+# Colour sets for palette_sheet.py and render_stills.py --palette FILE:NAME.
+#
+# Each table maps an ink's name in the scene to either a library pigment
+# (phthalo_blue, quin_magenta, hansa_yellow, titanium_white, carbon_black) or
+# "#rrggbb": the colour a 0.1 mm layer of that ink shows on white card in the
+# prints.  A set can instead be ranked (see the dark sets at the end).  Inks
+# not named keep their colour.  Only the optics change: the
+# piece's flow, swirls and cells stay exactly as simulated.
+#
+#   python render_stills.py out/flow_aid --colors     # the inks' colours now
+#
+# The flow-aid piece's own colours, for reference:
+#   blue #00b8ca  magenta #b00091  yellow #f0e600  white #eeeeee  black #222222
+
+[earth]
+blue = "#2c4a63"       # Payne's grey
+magenta = "#8a3a20"    # burnt sienna
+yellow = "#c8902a"     # raw sienna
+white = "#efe2c4"      # unbleached titanium
+black = "#2b211c"      # sepia
+
+[ocean]
+blue = "#1d3f9a"       # ultramarine
+magenta = "#0f8a8a"    # turquoise
+yellow = "#a8d8c0"     # pale mint
+black = "#1d2a3f"      # indigo
+
+[sunset]
+blue = "#5a2a8a"       # violet
+magenta = "#e0501f"    # vermilion
+yellow = "#f2a20f"     # amber
+white = "#f6e9d8"      # warm white
+black = "#2a1a30"      # aubergine
+
+[blue_gold]
+blue = "#1d3f9a"       # ultramarine
+magenta = "#3f6fbf"    # cobalt
+yellow = "#d4a72c"     # gold ochre
+black = "#101820"      # blue-black
+
+[spring]
+blue = "#3a8a3a"       # sap green
+magenta = "#e86aa0"    # rose
+black = "#24402a"      # dark green
+
+# Darker sets with light accents (round 4), after the reference photos.
+#
+# These are ranked: the colours go to the inks in order of how much of the
+# piece each covers, so the same set suits pieces whose inks play different
+# parts.  First the colour that should cover most of the picture, then a
+# second one to show the swirls against it, then the light highlight, a
+# smaller accent, and the darkest colour for the thinnest lines.
+
+[midnight]
+ranked = ["#1b2c52", "#2e8c99", "#ded3b6", "#c7868c", "#0e0f14"]   # navy, teal, cream, dusty pink, near black
+
+[ember]
+ranked = ["#16205a", "#7a5a3a", "#f2efe6", "#d8361f", "#101018"]   # deep navy, umber, chalk white, vermilion, blue-black
+
+[slate]
+ranked = ["#2b3f5c", "#6b2f45", "#cfd6de", "#b59a62", "#121416"]   # slate blue, wine, pale grey-blue, old gold, charcoal
+
+[nocturne]
+ranked = ["#101e3d", "#4a6fa8", "#e9e4d8", "#8fb3c9", "#0b0c10"]   # midnight blue, steel, warm white, pale blue-grey, black
+
+[noir]
+ranked = ["#0e0f14", "#1b2c52", "#e9e4d8", "#c7868c", "#2e8c99"]   # near black, navy, warm white, dusty pink, teal

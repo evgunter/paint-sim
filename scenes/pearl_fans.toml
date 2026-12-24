@@ -1,0 +1,83 @@
+# Round 5: fine lines and pearl.  The colour rides on material maps ([canvas]
+# fine_lines), so the knife's lanes, the puddles' edges and the fans' rays can be
+# much finer than the flow grid: more and thinner rays with hairline streaks of the
+# drip's other inks, narrower knife lanes and crisper puddles.  The lighter inks
+# carry pearlescent flakes, which the flow lays down and turns, so the sheen follows
+# the ink.  Same dark palette and the same kind of drips as fans.toml.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 32
+fine_lines = true
+
+[inks]
+blue = { base = "phthalo_blue", color = "#1b2c52" }       # navy
+magenta = { base = "quin_magenta", color = "#c7868c", pearl = 0.2 }    # dusty pink
+yellow = { base = "hansa_yellow", color = "#2e8c99", pearl = 0.3 }     # teal
+white = { base = "titanium_white", color = "#ded3b6", pearl = 0.8 }    # cream
+black = { base = "carbon_black", opacity = 1.0 }
+slate = { base = "titanium_white", color = "#6f84a3", pearl = 0.5 }    # grey-blue
+# pearl = share of pearlescent (mica) medium mixed in: flakes that the flow lays down
+# and turns, so the sheen follows the ink.  Render-time only; try others with
+#   python render_stills.py out/pearl_fans --set inks.blue.pearl=0.4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+
+[base]
+puddles = 60
+weights = { blue = 0.26, magenta = 0.08, yellow = 0.10, white = 0.12, black = 0.20, slate = 0.24 }
+softness_mm = 0.15
+warp_mm = 1.2
+
+[[stroke]]
+kind = "knife"
+direction_deg = 80
+travel_mm = 7.0
+lane_mm = 0.15
+contrast = 0.85
+
+[[stroke]]
+kind = "knife"
+direction_deg = 20
+travel_mm = 2.5
+lane_mm = 1.5                   # broad waves (shorter lanes turn the fine streaks into zig-zags)
+contrast = 0.6
+
+[drips]
+count = 4                       # spots the knife hovers over
+diameter_mm = [1.8, 2.6]
+height_mm = 30
+times_s = [0.0, 1.4]
+region_mm = [5.0, 15.0, 5.0, 15.0]
+stripes = [4, 6]
+ink_weights = [0.16, 0.18, 0.18, 0.22, 0.10, 0.16]   # blue, magenta, yellow, white, black, slate
+slide_speed_m_s = [0.05, 0.3]
+train = [2, 4]
+train_shrink = [0.45, 0.75]
+train_gap_s = [0.08, 0.4]
+train_scatter_mm = 0.35
+pattern = "fan"
+apex_offset = [0.0, 0.65]
+fan_repeats = [3, 6]
+fan_twist = 0.6
+fan_streaks = 1.0               # hairlines of the drip's other inks per stripe, on average
+
+[render]
+substrate = "white"
+opacity = 0.85
+upsample = 4
+f_number = 8.0
+vignette = 0.0
+
+[output]
+end_s = 14.0
+stills_s = [4.9, 7.0, 14.0]

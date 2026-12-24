@@ -1,0 +1,73 @@
+# Round 3, on white card.  The knife is moving as the drips leave it, so each
+# lands with some sideways speed and skids on, dragging the wet ink round it.
+# Some spots get a train of drips, each smaller than the one before, landing on
+# or beside it.  All inks have the same surface tension (the round-2 match), and
+# flow aid is sprayed on in three bursts of small drops as the ink starts to set.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 11
+
+[inks]
+blue = { base = "phthalo_blue" }
+magenta = { base = "quin_magenta" }
+yellow = { base = "hansa_yellow" }
+white = { base = "titanium_white" }
+black = { base = "carbon_black", opacity = 1.0 }
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0      # equal surface tensions
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+
+[base]
+puddles = 20
+weights = { blue = 0.24, magenta = 0.3, yellow = 0.2, white = 0.16, black = 0.10 }
+softness_mm = 0.45
+warp_mm = 1.0
+
+[[stroke]]
+kind = "knife"
+direction_deg = 100
+travel_mm = 7.0
+lane_mm = 0.4
+contrast = 0.7
+
+[drips]
+count = 5                       # drip spots
+diameter_mm = [1.4, 2.0]        # the first drip at each spot
+height_mm = 30
+times_s = [0.0, 1.5]
+region_mm = [5.0, 14.0, 5.0, 14.0]
+stripes = [2, 4]
+slide_speed_m_s = [0.3, 0.9]    # sideways speed as the drip leaves the knife
+slide_direction_deg = 20        # the way the knife was moving (each drip +-15 deg)
+train = [1, 4]                  # drips per spot
+train_shrink = [0.55, 0.8]      # each one's diameter relative to the one before
+train_gap_s = [0.15, 0.5]
+train_scatter_mm = 0.3
+
+[flow_aid]
+sigma_mN = 38.0                 # well-diluted flow aid (inks ~43 mN/m)
+count = 24                      # sprayed drops in all
+bursts = 3
+times_s = [5.0, 6.0]
+diameter_mm = [0.12, 0.4]       # log-uniform: mostly small
+region_mm = [2.5, 17.5, 2.5, 17.5]
+
+[render]
+substrate = "white"
+opacity = 0.8
+upsample = 4
+f_number = 8.0
+vignette = 0.0
+
+[output]
+end_s = 14.0
+stills_s = [4.9, 7.0, 14.0]

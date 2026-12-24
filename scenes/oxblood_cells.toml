@@ -1,0 +1,263 @@
+# Round 9: a cluster of seven large drops at the start, packed so they press
+# into each other like cells, squeezing the ground into thin channels between
+# them. Black, maroon, oxblood and crimson with rose, blush and gold highlights
+# and a cool slate and teal for contrast. Thick drip paint with a yield stress (5 Pa).
+# Coordinates are canvas mm: the 15 mm view starts at (2.5, 2.5).
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 93
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+maroon = { base = "quin_magenta", color = "#2b0c12" }                  # maroon, nearly black
+oxblood = { base = "quin_magenta", color = "#561419", pearl = 0.1 }    # oxblood
+crimson = { base = "quin_magenta", color = "#8c2331", pearl = 0.2 }    # crimson
+rose = { base = "titanium_white", color = "#c48a8c", pearl = 0.4 }     # dusty rose
+blush = { base = "titanium_white", color = "#f0d8d2", pearl = 0.6 }    # blush highlight
+gold = { base = "hansa_yellow", color = "#d9a64a", pearl = 0.55 }      # gold highlight
+umber = { base = "carbon_black", color = "#33211a", opacity = 0.95 }   # dark brown
+slate = { base = "titanium_white", color = "#4a5a66" }                 # cool slate
+teal = { base = "phthalo_blue", color = "#1d4e55", pearl = 0.2 }       # deep teal
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[base]
+kind = "tones"
+ramp = ["black", "maroon", "oxblood", "crimson", "rose", "blush"]
+direction_deg = 80              # fields running across the picture
+warp_mm = 1.0
+warp_scale_mm = 2.5
+field_mm = [0.8, 3.0]
+lined_share = 0.6
+line_mm = [0.015, 0.15]
+line_spread = 0.7
+contrast_rate = 0.06
+calm_lines = 0.6
+tone_weights = { black = 1.3, maroon = 1.5, oxblood = 1.1, crimson = 0.7, rose = 0.4, blush = 0.25 }
+accents = { inks = ["gold", "slate", "teal", "umber"], weights = [0.35, 0.25, 0.2, 0.2], rate = 0.05 }
+seed = 4
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.2
+scale_mm = 2.5
+seed = 7
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 8
+
+[drips]
+count = 0
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+deposit_height = 1.0            # it barely spreads on impact: lands no taller than the drop (round 9)
+
+[[drip]]
+t = 0.0
+at_mm = [6.5, 6.5]
+diameter_mm = 3.6
+pattern = "fan"
+layout = "load"
+broad = ["blush", "oxblood"]
+broad_share = 0.6
+thin = [30, 45]
+stripes = ["gold", "crimson", "black", "rose", "slate", "teal", "maroon"]
+widths = [0.6, 0.9, 0.5, 0.8, 0.5, 0.4, 0.5]
+streaks = 0.8
+fade = 0.6
+fade_only = ["blush"]
+fade_inks = ["rose"]
+apex = 0.3
+apex_deg = 45
+twist = 0.8
+fan_seed = 41
+
+[[drip]]
+t = 0.2
+at_mm = [13.0, 6.2]
+diameter_mm = 3.4
+pattern = "fan"
+layout = "load"
+broad = ["black", "crimson"]
+broad_share = 0.55
+thin = [28, 40]
+stripes = ["blush", "gold", "rose", "teal", "umber"]
+widths = [0.7, 0.5, 0.8, 0.5, 0.5]
+streaks = 0.8
+apex = 0.35
+apex_deg = 135
+twist = 0.7
+fan_seed = 42
+
+[[drip]]
+t = 0.4
+at_mm = [3.8, 12.2]
+diameter_mm = 3.2
+pattern = "fan"
+layout = "load"
+broad = ["rose", "black"]
+broad_share = 0.55
+thin = [26, 38]
+stripes = ["crimson", "blush", "slate", "gold", "oxblood"]
+widths = [0.8, 0.6, 0.5, 0.4, 0.6]
+streaks = 0.8
+apex = 0.3
+apex_deg = 0
+twist = 0.8
+fan_seed = 43
+
+[[drip]]
+t = 0.6
+at_mm = [10.0, 11.5]
+diameter_mm = 3.8
+pattern = "fan"
+layout = "load"
+broad = ["blush", "crimson", "black"]
+broad_widths = [0.4, 0.35, 0.25]
+broad_share = 0.6
+thin = [32, 46]
+stripes = ["gold", "rose", "teal", "maroon", "slate", "oxblood", "umber"]
+widths = [0.5, 0.8, 0.5, 0.6, 0.5, 0.7, 0.4]
+streaks = 0.8
+fade = 0.6
+fade_only = ["blush"]
+fade_inks = ["gold", "rose"]
+apex = 0.25
+apex_deg = 90
+twist = 0.9
+fan_seed = 44
+
+[[drip]]
+t = 0.8
+at_mm = [16.2, 12.0]
+diameter_mm = 3.3
+pattern = "fan"
+layout = "load"
+broad = ["oxblood", "gold"]
+broad_share = 0.55
+thin = [26, 38]
+stripes = ["blush", "black", "rose", "crimson", "teal"]
+widths = [0.6, 0.5, 0.7, 0.7, 0.4]
+streaks = 0.8
+apex = 0.35
+apex_deg = 180
+twist = 0.7
+fan_seed = 45
+
+[[drip]]
+t = 1.0
+at_mm = [7.5, 17.0]
+diameter_mm = 3.4
+pattern = "fan"
+layout = "load"
+broad = ["teal", "blush"]
+broad_share = 0.5
+thin = [26, 40]
+stripes = ["crimson", "gold", "black", "rose", "oxblood"]
+widths = [0.8, 0.5, 0.5, 0.7, 0.6]
+streaks = 0.8
+apex = 0.3
+apex_deg = 270
+twist = 0.8
+fan_seed = 46
+
+[[drip]]
+t = 1.2
+at_mm = [13.5, 17.2]
+diameter_mm = 3.2
+pattern = "fan"
+layout = "load"
+broad = ["black", "rose"]
+broad_share = 0.55
+thin = [26, 38]
+stripes = ["gold", "blush", "crimson", "slate", "maroon"]
+widths = [0.5, 0.6, 0.8, 0.5, 0.5]
+streaks = 0.8
+apex = 0.3
+apex_deg = 225
+twist = 0.7
+fan_seed = 47
+
+# late: small ink beads and clear beads
+[[drip]]
+t = 19.9
+at_mm = [10.6, 10.2]
+diameter_mm = 0.45
+pattern = "fan"
+layout = "load"
+broad = ["gold", "black"]
+thin = [8, 12]
+stripes = ["blush", "crimson", "rose"]
+widths = [0.6, 0.6, 0.5]
+apex = 0.25
+fan_seed = 48
+
+[[drip]]
+t = 19.9
+at_mm = [5.4, 7.8]
+diameter_mm = 0.32
+pattern = "fan"
+layout = "load"
+broad = ["crimson", "blush"]
+thin = [6, 9]
+stripes = ["gold", "black"]
+widths = [0.6, 0.5]
+apex = 0.2
+fan_seed = 49
+
+[[bead]]
+t = 19.9
+at_mm = [12.4, 5.2]
+diameter_mm = 0.55
+
+[[bead]]
+t = 19.9
+at_mm = [8.6, 12.6]
+diameter_mm = 0.4
+
+[[bead]]
+t = 19.9
+at_mm = [15.2, 13.4]
+diameter_mm = 0.35
+
+[[bead]]
+t = 19.9
+at_mm = [4.4, 14.6]
+diameter_mm = 0.5
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8                 # round 9: 8 frames from the ground to the top of the tallest dome
+vignette = 0.0
+exposure = 0.72                 # the study's light: darker exposure,
+key_azimuth_deg = 270           # a key light from the top of the picture,
+shading = 0.9                   # modelling the relief strongly
+
+[render.studio]
+key_polar_deg = 60              # low: grazes the domes
+ring_radiance = 0.3             # a dim overhead ring
+ambient = 0.012                 # a darker room
+key_soft = 0.35                 # the softbox's edge fades, so its reflection on the big domes reads as glare, not a pasted shape
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 7.0, 14.0, 19.95]

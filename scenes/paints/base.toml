@@ -1,0 +1,29 @@
+# What the paint sets in this folder share.  A set starts with  like = "base.toml"  and
+# lists what is its own.  Every key is explained in scenes/README.md, "Paint sets".
+
+[palette]                       # the paints on the palette, before the knife stirs them
+dabs = 30                       # how many dabs, and how many smaller ones of the accents in between
+accent_dabs = 5
+accent_size = 0.6
+drift = 0.85                    # a dab isn't mixed evenly: how far its recipe goes towards a related paint
+blotch = 0.14
+blotch_mm = 1.2
+shuffle = 0.7                   # how loosely related paints lie side by side
+blend_um = 12                   # fine pigment has wandered off the lines: how far (median), and
+blend_patchy = 1.2              # how much that differs from place to place
+blend_patch_mm = 0.6
+
+[base]
+snap = 0.1
+drift = 0.5
+
+[particles]                     # what can be seen as particles
+seed = 1
+stray_um = 10
+floc_um = 5.5
+seen_um = 30
+buried = 0.5
+patchy = 0.9
+
+[render]
+lens_um = 10

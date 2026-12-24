@@ -1,0 +1,17 @@
+# what the scripts write: runs, prints, kept blobs and palettes
+out/
+prints/
+frames/
+*.npz
+*.pkl
+
+# Basilisk: compiled programs, snapshots and logs of runs
+basilisk/impact
+basilisk/splashback
+basilisk/*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

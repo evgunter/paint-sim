@@ -1,0 +1,226 @@
+# Round 10: lumps of partly mixed paint, scraped up with the knife and let go. The
+# pattern is the palette's own: dabs of plain paint dragged through one another by
+# eight strokes of a stiff blade, computed as a creeping flow. Paint near the
+# blade's path is drawn out into hairlines; the rest hardly moves.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 113
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+cherry = { base = "quin_magenta", color = "#3d0f1c" }
+wine = { base = "quin_magenta", color = "#7a1b33" }
+rose = { base = "titanium_white", color = "#d08a86", pearl = 0.35 }
+cream = { base = "titanium_white", color = "#f1e4cf", pearl = 0.4 }
+gold = { base = "hansa_yellow", color = "#d9a441", pearl = 0.55 }
+slate = { base = "carbon_black", color = "#2d3a4a", opacity = 0.95 }
+steel = { base = "titanium_white", color = "#7f9bb0", pearl = 0.3 }
+teal = { base = "phthalo_blue", color = "#1d6d72", pearl = 0.35 }
+oxide = { base = "carbon_black", color = "#240a10", opacity = 0.95 }
+
+[palette]
+inks = ["black", "cherry", "wine", "rose", "cream", "gold", "slate", "steel", "teal"]
+weights = [1.1, 1.3, 1.3, 0.6, 0.55, 0.6, 1.1, 0.5, 0.8]
+dabs = 24
+strokes = 8
+seed = 8
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+yield_smooth_mm = true          # round 10: compare it with the stress averaged over 0.1 mm
+deposit_height = 1.0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8
+vignette = 0.0
+exposure = 0.72
+key_azimuth_deg = 270
+shading = 0.9
+bead_light = true               # round 10: the beads gather the lamp's light and cast shadows
+
+[render.studio]
+key_polar_deg = 60
+ring_radiance = 0.3
+ambient = 0.012
+key_soft = 0.35
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 7.0, 14.0, 19.95]
+
+[base]
+kind = "tones"
+ramp = ["black", "slate", "steel"]
+direction_deg = 120
+warp_mm = 1.2
+warp_scale_mm = 3.0
+field_mm = [1.0, 4.5]
+lined_share = 0.5
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+tone_weights = { black = 1.4, slate = 1.6, steel = 0.4 }
+accents = { inks = ["wine", "cream", "gold", "cherry"], weights = [0.35, 0.2, 0.2, 0.25], rate = 0.05 }
+seed = 31
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.3
+scale_mm = 2.5
+seed = 34
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 35
+
+[speckle]
+ink = "oxide"
+hosts = ["cream", "rose", "gold"]
+density = 0.25
+cell_um = 150
+size_um = [10, 25]
+strength = 0.6
+
+[[drip]]
+t = 0.0
+at_mm = [7.4, 11.6]
+diameter_mm = 5.4
+pattern = "dollop"
+seed = 1
+heading_deg = -45
+load_mm = [4.2, 3.6]
+
+[[drip]]
+t = 0.35
+at_mm = [14.6, 6.0]
+diameter_mm = 3.6
+pattern = "dollop"
+seed = 2
+heading_deg = 0
+load_mm = [-4.4, -3.4]
+
+[[drip]]
+t = 0.7
+at_mm = [6.0, 4.2]
+diameter_mm = 2.6
+pattern = "dollop"
+seed = 3
+heading_deg = 0
+load_mm = [-6.0, 5.6]
+
+[[drip]]
+t = 1.0
+at_mm = [15.2, 14.6]
+diameter_mm = 2.8
+pattern = "dollop"
+seed = 4
+heading_deg = 90
+load_mm = [8.2, 0.6]
+
+[[drip]]
+t = 1.3
+at_mm = [10.8, 5.0]
+diameter_mm = 1.3
+pattern = "dollop"
+seed = 5
+heading_deg = 30
+load_mm = [1.8, -9.8]
+
+[[bead]]
+t = 19.9
+at_mm = [8.8, 9.6]
+diameter_mm = 0.55
+
+[[bead]]
+t = 19.9
+at_mm = [14, 7]
+diameter_mm = 0.5
+
+[[bead]]
+t = 19.9
+at_mm = [11.9, 15.9]
+diameter_mm = 0.4
+
+[[bead]]
+t = 19.9
+at_mm = [3.6, 7.4]
+diameter_mm = 0.34
+
+[[bead]]
+t = 19.9
+at_mm = [5.5, 11.4]
+diameter_mm = 0.85
+
+[[bead]]
+t = 19.9
+at_mm = [4.7, 12.5]
+diameter_mm = 0.38
+
+[[bead]]
+t = 19.9
+at_mm = [5.4, 4]
+diameter_mm = 0.6
+
+[[bead]]
+t = 19.9
+at_mm = [6.8, 4.8]
+diameter_mm = 0.3
+
+[[bead]]
+t = 19.9
+at_mm = [14.7, 15.1]
+diameter_mm = 0.62
+
+[[bead]]
+t = 19.9
+at_mm = [16.1, 13.7]
+diameter_mm = 0.34
+
+[[bead]]
+t = 19.9
+at_mm = [9.8, 14.1]
+diameter_mm = 0.3
+
+[[bead]]
+t = 19.9
+at_mm = [10.5, 4.4]
+diameter_mm = 0.45
+
+[[render.grains]]
+ink = "oxide"
+hosts = { wine = 0.7, rose = 0.25 }
+cell_um = 16
+size_um = [6, 16]
+tint = 0.6
+strength = 0.85
+
+[[render.grains]]
+ink = "oxide"
+hosts = { cream = 0.03, steel = 0.1, gold = 0.05 }
+cell_um = 30
+size_um = [8, 18]
+strength = 0.8

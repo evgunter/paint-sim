@@ -1,0 +1,236 @@
+# Round 9: one very large drop at the start fills most of the frame, with two
+# smaller ones landing on it from the knife a moment later. Deep greens and
+# malachite with jade, celadon and ivory, gold and bronze highlights; the
+# malachite granulates. Thick drip paint with a yield stress (5 Pa).
+# Coordinates are canvas mm: the 15 mm view starts at (2.5, 2.5).
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 92
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+pine = { base = "phthalo_blue", color = "#0e2a20" }                    # pine, nearly black
+malachite = { base = "phthalo_blue", color = "#146b4f" }               # malachite green (granulates)
+jade = { base = "titanium_white", color = "#4f9a7e", pearl = 0.3 }     # jade
+celadon = { base = "titanium_white", color = "#b7d1bd", pearl = 0.5 }  # celadon
+ivory = { base = "titanium_white", color = "#eeeadb", pearl = 0.4 }    # ivory
+gold = { base = "hansa_yellow", color = "#d6a43c", pearl = 0.6 }       # gold highlight
+bronze = { base = "quin_magenta", color = "#7a5427", pearl = 0.4 }     # bronze
+umber = { base = "carbon_black", color = "#2a1c12", opacity = 0.95 }   # dark brown
+teal = { base = "phthalo_blue", color = "#1b5f6b", pearl = 0.2 }       # blue-green
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[base]
+kind = "tones"
+ramp = ["black", "pine", "malachite", "jade", "celadon", "ivory"]
+direction_deg = -20
+warp_mm = 1.0
+warp_scale_mm = 3.5
+field_mm = [1.0, 4.5]
+lined_share = 0.55
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+tone_weights = { black = 1.2, pine = 1.6, malachite = 1.0, jade = 0.7, celadon = 0.4, ivory = 0.25 }
+accents = { inks = ["gold", "bronze", "umber", "teal"], weights = [0.3, 0.25, 0.25, 0.2], rate = 0.05 }
+seed = 3
+
+[speckle]
+ink = "umber"
+hosts = ["celadon", "ivory", "jade", "gold"]
+density = 0.2
+cell_um = 150
+size_um = [10, 25]
+strength = 0.6
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.2
+scale_mm = 3.0
+seed = 4
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 6
+
+[[stroke]]
+kind = "swirl"                  # a slow turn in the lower left
+center_mm = [5.0, 14.5]
+radius_mm = 3.0
+angle_deg = 120
+depth_exponent = 0.0
+
+[drips]
+count = 0
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+deposit_height = 1.0            # it barely spreads on impact: lands no taller than the drop (round 9)
+
+# one giant: malachite and black sectors, ivory fading to celadon, a streaky zone
+[[drip]]
+t = 0.0
+at_mm = [10.6, 9.6]
+diameter_mm = 6.0
+pattern = "fan"
+layout = "load"
+broad = ["malachite", "ivory", "black", "bronze"]
+broad_widths = [0.35, 0.3, 0.2, 0.15]
+zone_widths = [0.1, 0.1, 0.15, 0.65]
+broad_share = 0.62
+thin = [55, 75]
+stripes = ["gold", "jade", "celadon", "umber", "teal", "ivory", "pine", "bronze"]
+widths = [0.7, 0.9, 0.7, 0.5, 0.6, 0.5, 0.6, 0.4]
+streaks = 0.85
+fade = 0.7
+fade_only = ["ivory", "malachite"]
+fade_inks = ["celadon", "jade"]
+apex = 0.28
+apex_deg = 200
+twist = 0.8
+fan_seed = 31
+
+# two from the knife landing on it
+[[drip]]
+t = 0.4
+at_mm = [13.6, 6.6]
+diameter_mm = 2.1
+pattern = "fan"
+layout = "load"
+broad = ["teal", "gold"]
+broad_share = 0.5
+thin = [14, 20]
+stripes = ["ivory", "umber", "celadon", "black", "jade"]
+widths = [0.6, 0.5, 0.6, 0.4, 0.6]
+apex = 0.3
+apex_deg = 120
+twist = 0.6
+fan_seed = 32
+
+[[drip]]
+t = 0.8
+at_mm = [7.3, 12.9]
+diameter_mm = 1.7
+pattern = "fan"
+layout = "load"
+broad = ["celadon", "umber"]
+thin = [12, 18]
+stripes = ["gold", "malachite", "ivory", "bronze"]
+widths = [0.6, 0.8, 0.5, 0.5]
+apex = 0.3
+apex_deg = 300
+twist = 0.6
+fan_seed = 33
+
+# small ones on the ground at two corners
+[[drip]]
+t = 1.0
+at_mm = [4.0, 4.3]
+diameter_mm = 1.3
+pattern = "fan"
+layout = "load"
+broad = ["gold", "pine"]
+thin = [10, 14]
+stripes = ["ivory", "jade", "umber"]
+widths = [0.6, 0.6, 0.5]
+apex = 0.3
+fan_seed = 34
+
+[[drip]]
+t = 1.2
+at_mm = [16.2, 16.0]
+diameter_mm = 1.1
+pattern = "fan"
+layout = "load"
+broad = ["ivory", "teal"]
+thin = [10, 14]
+stripes = ["gold", "black", "celadon"]
+widths = [0.5, 0.5, 0.6]
+apex = 0.3
+fan_seed = 35
+
+# late: an ink bead and clear beads
+[[drip]]
+t = 19.9
+at_mm = [9.0, 8.0]
+diameter_mm = 0.5
+pattern = "fan"
+layout = "load"
+broad = ["gold", "malachite"]
+thin = [8, 12]
+stripes = ["ivory", "umber", "celadon"]
+widths = [0.6, 0.5, 0.6]
+apex = 0.25
+fan_seed = 36
+
+[[bead]]
+t = 19.9
+at_mm = [11.8, 11.6]
+diameter_mm = 0.65
+
+[[bead]]
+t = 19.9
+at_mm = [12.6, 11.0]
+diameter_mm = 0.3
+
+[[bead]]
+t = 19.9
+at_mm = [6.4, 7.0]
+diameter_mm = 0.45
+
+[[bead]]
+t = 19.9
+at_mm = [15.6, 13.2]
+diameter_mm = 0.38
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8                 # round 9: 8 frames from the ground to the top of the tallest dome
+vignette = 0.0
+exposure = 0.72                 # the study's light: darker exposure,
+key_azimuth_deg = 270           # a key light from the top of the picture,
+shading = 0.9                   # modelling the relief strongly
+
+[render.studio]
+key_polar_deg = 60              # low: grazes the domes
+ring_radiance = 0.3             # a dim overhead ring
+ambient = 0.012                 # a darker room
+key_soft = 0.35                 # the softbox's edge fades, so its reflection on the big domes reads as glare, not a pasted shape
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 7.0, 14.0, 19.95]
+
+[[render.grains]]               # malachite granulates: dark green grains in it
+ink = "pine"
+hosts = { malachite = 1.0, jade = 0.2 }
+cell_um = 16
+size_um = [6, 16]
+tint = 0.65
+strength = 0.85
+
+[[render.grains]]               # fine dark grains in the light paint
+ink = "umber"
+hosts = { celadon = 0.05, ivory = 0.03, gold = 0.06 }
+cell_um = 30
+size_um = [8, 18]
+strength = 0.8

@@ -1,0 +1,4 @@
+like = "river.toml"             # River, with a straw yellow for a low sun
+
+[paints]
+straw = { gold = 0.4, white = 0.55, bronze = 0.035, bluedust = 0.015 }

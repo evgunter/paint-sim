@@ -1,0 +1,203 @@
+# Round 11, a layout for one piece with all five ways off the knife (so far only run
+# small, on 256 cells): a big hanging drop with two smaller ones stacked on it, a
+# coil with one on it, a pile of small drops, a scraped lump, a small coil, and a
+# fine thread. The knife pouring the thread moves at about a third of the speed the
+# paint falls at, so the thread lies in open loops.
+
+[canvas]
+size_mm = 20.0
+view_mm = 15.0
+cells = 1024
+seed = 121
+fine_lines = true
+
+[inks]
+black = { base = "carbon_black", opacity = 1.0 }
+navy = { base = "phthalo_blue", color = "#1e2a54" }
+deep = { base = "phthalo_blue", color = "#11444a", pearl = 0.25 }
+urchin = { base = "quin_magenta", color = "#512553" }
+kelp = { base = "hansa_yellow", color = "#59591f", pearl = 0.2 }
+coral = { base = "quin_magenta", color = "#cf5a45", pearl = 0.3 }
+ochre = { base = "hansa_yellow", color = "#c98d2e", pearl = 0.5 }
+sand = { base = "hansa_yellow", color = "#dcb98a", pearl = 0.5 }
+shell = { base = "titanium_white", color = "#f0e7dc", pearl = 0.45 }
+foam = { base = "titanium_white", color = "#8ec8b4", pearl = 0.45 }
+oxide = { base = "carbon_black", color = "#151a1e", opacity = 0.95 }
+
+[palette]
+inks = ["black", "urchin", "navy", "coral", "sand", "shell", "ochre", "deep"]
+weights = [1.4, 1.3, 0.8, 0.8, 0.6, 0.6, 0.4, 0.6]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.10
+dt_max = 0.05
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 1000.0
+yield_Pa = 5.0
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0                       # paint this thick lands too gently to throw up a lobed crown
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 4
+f_number = 8.0
+focus_stack = 8
+vignette = 0.0
+exposure = 0.72
+key_azimuth_deg = 270
+shading = 0.9
+bead_light = true
+
+[render.studio]
+key_polar_deg = 60
+ring_radiance = 0.3
+ambient = 0.012
+key_soft = 0.35
+
+[output]
+end_s = 19.95
+stills_s = [4.9, 19.95]
+
+[base]
+kind = "tones"
+ramp = ["black", "navy", "deep", "kelp", "foam"]
+direction_deg = 70
+warp_mm = 1.2
+warp_scale_mm = 3.0
+field_mm = [0.7, 3.0]
+lined_share = 0.7
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+tone_weights = { black = 1.8, navy = 0.9, deep = 0.9, kelp = 0.4, foam = 0.08 }
+accents = { inks = ["coral", "shell", "sand", "urchin"], weights = [0.3, 0.25, 0.25, 0.2], rate = 0.09 }
+seed = 61
+
+[[stroke]]
+kind = "stir"
+travel_mm = 1.3
+scale_mm = 2.5
+seed = 54
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[speckle]
+ink = "oxide"
+hosts = ["shell", "foam", "sand", "ochre"]
+density = 0.25
+cell_um = 150
+size_um = [10, 25]
+strength = 0.6
+
+[[drip]]                        # a big hanging drop
+t = 0.3
+at_mm = [6.9, 12.6]
+diameter_mm = 4.8
+pattern = "hang"
+seed = 11
+tip_toward_deg = 320
+round_ends = true
+
+[[drip]]                        # a coil
+t = 0.5
+at_mm = [13.9, 6.6]
+diameter_mm = 4.2
+pattern = "coil"
+seed = 21
+rate_mm3_s = 400
+runs_dry = 0.5
+film_mm = 0.45
+wander_mm = 1.2
+feed_wander_mm = 2.5
+palette = { inks = ["black", "deep", "navy", "foam", "shell", "ochre", "urchin"], weights = [1.4, 1.2, 1.1, 0.6, 0.45, 0.3, 0.5], seed = 6 }
+
+[[drip]]                        # small drops on one another
+t = 0.7
+at_mm = [6.3, 5.0]
+diameter_mm = 3.2
+pattern = "stack"
+seed = 31
+count = 30
+mixed = 1.0
+uneven = 1.1
+palette = { inks = ["black", "kelp", "ochre", "sand", "deep", "coral", "shell"], weights = [1.2, 1.2, 0.6, 0.6, 1.0, 0.45, 0.45], seed = 9, strokes = 9 }
+
+[[drip]]                        # a scraped lump
+t = 0.9
+at_mm = [14.3, 14.6]
+diameter_mm = 3.0
+pattern = "dollop"
+seed = 41
+heading_deg = 30
+palette = { inks = ["black", "kelp", "ochre", "sand", "deep", "coral", "shell"], weights = [1.4, 1.3, 0.45, 0.5, 0.9, 0.3, 0.3], seed = 8 }
+
+[[drip]]                        # a drop on the big one ...
+t = 2.2
+at_mm = [8.5, 11.2]
+diameter_mm = 2.2
+pattern = "hang"
+seed = 12
+tip_toward_deg = 60
+round_ends = true
+palette = { inks = ["black", "deep", "navy", "foam", "shell", "ochre", "urchin"], weights = [1.4, 1.2, 1.1, 0.6, 0.45, 0.3, 0.5], seed = 6 }
+
+[[drip]]                        # ... and one on that
+t = 2.8
+at_mm = [9.0, 11.6]
+diameter_mm = 1.1
+pattern = "hang"
+seed = 13
+tip_toward_deg = 200
+round_ends = true
+palette = { inks = ["black", "kelp", "ochre", "sand", "deep", "coral", "shell"], weights = [1.4, 1.3, 0.45, 0.5, 0.9, 0.3, 0.3], seed = 8 }
+
+[[drip]]                        # a small coil
+t = 1.2
+at_mm = [9.9, 3.3]
+diameter_mm = 1.3
+pattern = "coil"
+seed = 22
+rate_mm3_s = 12
+runs_dry = 0.5
+film_mm = 0.35
+wander_mm = 0.2
+feed_wander_mm = 1.0
+
+[[drip]]                        # the thread
+t = 3.2
+at_mm = [10.0, 10.0]
+pattern = "drizzle"
+seed = 51
+rate_mm3_s = 4
+knife_mm = 50
+path_mm = [[-8.6, -1.6], [-4.0, -1.2], [-0.6, -2.6], [2.0, -5.4], [5.4, -8.8]]
+duration_s = 0.22
+
+[[drip]]                        # a drop on the coil
+t = 2.6
+at_mm = [13.3, 5.7]
+diameter_mm = 1.5
+pattern = "hang"
+seed = 17
+tip_toward_deg = 140
+round_ends = true
+palette = { inks = ["black", "kelp", "ochre", "sand", "deep", "coral", "shell"], weights = [1.4, 1.3, 0.45, 0.5, 0.9, 0.3, 0.3], seed = 8 }

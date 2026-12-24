@@ -1,0 +1,170 @@
+# Round 13 shape study: thinner paint, drops that land into one another, a thick ribbon
+# of paint under them, and a tighter frame.
+
+[canvas]
+size_mm = 16.0
+view_mm = 12.0
+cells = 768
+seed = 131
+fine_lines = true
+
+[paint]
+set = "paints/moss.toml"
+
+[palette]
+dabs = 28
+strokes = 6
+seed = 4
+
+[physics]
+viscosity_scale = 30.0
+sigma_contrast = 0.0
+film_mm = 0.12
+dt_max = 0.05
+solver_mix = 6
+
+[drying]
+set_time_s = 7.0
+skin_mm = 0.04
+
+[drips]
+count = 0
+height_mm = 20
+body = 250.0
+yield_Pa = 1.0
+stretch_drag = true
+yield_smooth_mm = true
+deposit_height = 1.0
+crown = 0
+
+[render]
+substrate = "white"
+opacity = 0.9
+upsample = 5
+f_number = 8.0
+focus_stack = 8
+exposure = 0.85
+black_point = 0.006
+key_azimuth_deg = 285
+shading = 0.9
+bead_light = true
+
+[render.studio]
+key_polar_deg = 60
+key_soft = 0.35
+ring_radiance = 0.3
+ambient = 0.012
+
+[output]
+end_s = 3.2
+stills_s = [3.2]
+
+[base]
+kind = "tones"
+direction_deg = 40
+warp_mm = 1.6
+warp_scale_mm = 3.5
+field_mm = [0.8, 3.5]
+lined_share = 0.6
+line_mm = [0.015, 0.2]
+line_spread = 0.6
+contrast_rate = 0.05
+calm_lines = 0.5
+seed = 71
+
+[[stroke]]
+kind = "stir"
+travel_mm = 2.2
+scale_mm = 3.2
+seed = 64
+
+[[stroke]]
+kind = "stir"
+travel_mm = 0.12
+scale_mm = 0.35
+seed = 55
+
+[[drip]]                        # a thick ribbon, laid in a slow S
+t = 0.2
+at_mm = [8.0, 8.0]
+pattern = "drizzle"
+seed = 71
+rate_mm3_s = 110
+knife_mm = 8
+runs_dry = 0.3
+film_mm = 1.0
+path_mm = [[-8.5, -5.0], [-4.0, -5.4], [-0.6, -2.6], [0.4, 0.8], [3.4, 3.6], [8.8, 2.4]]
+duration_s = 0.6
+palette = { seed = 31 }
+
+[[drip]]                        # a very big drop, mostly out of the frame
+t = 0.5
+at_mm = [3.0, 12.6]
+diameter_mm = 6.6
+pattern = "hang"
+seed = 11
+tip_toward_deg = 320
+round_ends = true
+
+[[drip]]                        # another at the top right
+t = 0.7
+at_mm = [12.8, 3.2]
+diameter_mm = 5.4
+pattern = "hang"
+seed = 12
+tip_toward_deg = 200
+round_ends = true
+palette = { seed = 6 }
+
+[[drip]]                        # one that lands into the edge of the big one
+t = 1.2
+at_mm = [7.6, 10.0]
+diameter_mm = 3.6
+pattern = "coil"
+seed = 21
+rate_mm3_s = 300
+runs_dry = 0.5
+film_mm = 0.45
+wander_mm = 1.0
+feed_wander_mm = 2.5
+palette = { seed = 9, strokes = 8 }
+
+[[drip]]                        # and one into that and the ribbon
+t = 1.5
+at_mm = [10.4, 7.9]
+diameter_mm = 2.8
+pattern = "dollop"
+seed = 41
+heading_deg = 30
+palette = { seed = 8 }
+
+[[drip]]
+t = 1.9
+at_mm = [4.4, 5.6]
+diameter_mm = 2.3
+pattern = "hang"
+seed = 13
+tip_toward_deg = 60
+round_ends = true
+palette = { seed = 6 }
+
+[[drip]]
+t = 2.2
+at_mm = [6.2, 11.4]
+diameter_mm = 1.5
+pattern = "hang"
+seed = 17
+tip_toward_deg = 140
+round_ends = true
+palette = { seed = 8 }
+
+[[drip]]
+t = 2.3
+at_mm = [12.4, 12.3]
+diameter_mm = 2.0
+pattern = "stack"
+seed = 31
+count = 16
+mixed = 0.7
+uneven = 1.0
+palette = { seed = 9, strokes = 9 }
