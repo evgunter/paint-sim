@@ -1182,6 +1182,48 @@ small `whorl`, drawn before and after the drawing code was made quicker, don't d
 first set. The same happened to paints named for the new set with `--set drip.N.paint.paints=[...]`, so a pale sun came out lavender.
 Now they count, in the set they were given for.
 
+## Round 17: a fish and a jumping spider, in a wide frame
+
+Two pieces that only suggest an animal, to be noticed at second glance: a fish with a sturgeon's plates on its back, and a
+peacock jumping spider with its fan raised. The reference for the spider was a photo by Jürgen Otto (credited in README.md, not included).
+Apart from the wide frame, the code needed nothing new for them. Both are put together from the drops and strokes of rounds 10 to 16.
+
+**The fish** (`upstream`). The body is one hanging drop of 4.6 mm, let go by a knife that moves on by 13.5 mm and turns by 36°
+as it does, so it comes out long and gets thinner towards the tail. The plates are a thread poured along the back from 18 mm up,
+so thin (8 mm³/s) and from so slow a knife (13 mm/s) that it coils on its way; the knife runs dry, so the loops shrink towards the
+tail. Two small drops make the tail fin. The snout is one pull of the knife's tip, and the fins are two pulls with four tines, which
+bend the body's lines into zigzags.
+
+**The spider** (`fan_dance`). The fan is a drop of 5.6 mm with one stroke down its middle, which leaves two lobes. The head is a
+drop of 4.2 mm on its lower edge, and five pulls of the tip draw the legs out of it, one of them up a broad ribbon of green that was
+poured before everything else. The eyes are four drops of 0.86 and 1.18 mm in a row, landing last.
+
+**Colours.** Peacock was fitted to the photo the way Sunset was in round 14: colours measured in it, and recipes that show them once
+lit, grain included. Delta is Estuary with a fish's colours added.
+
+**The light in the eyes is paint.** In the photo each eye is dark, with a blue-green light near its upper edge. In the piece the paint
+does that: the eyes' palette runs from near-black through emerald to nearly white (`gleam`, `mint` and `dew` were added to Peacock for
+it). For each eye, 827 arrangements of its dabs were tried and the best few drawn, to pick one by look: a light core high on the drop
+that fades through green into the dark. At full size the eyes first had a small knob on top. That was the thread at the end of a
+hanging drop, which lands last; in the small run it was too small to show. With `tail = 0.0` there is no thread. Only the last 0.4 s
+had to be simulated again.
+
+**A wide frame.** `view_mm` takes a width and a height as well as a single number, in previews, prints, palette sheets and previews of
+the ground, and late drops land within it. The canvas stays square, so only part of it is in the picture: 49% in `upstream`, 64% in
+`fan_dance`.
+
+**Full size**: 1024 cells, printed at 5 pixels per cell; both ran side by side, on two cores each. The prints show 2.3 s. In neither
+does the lamp burn out to white anywhere.
+
+| | paint | cell | tallest point, 256 cells | 1024 cells | height difference (rms) | correlation | steps, 256 cells | 1024 cells | time |
+|---|---|---|---|---|---|---|---|---|---|
+| `upstream` | Delta | 27 µm | 1.16 mm | 1.18 mm | 8 µm | 0.9997 | 425 | 1,248 | 54 min |
+| `fan_dance` | Peacock | 25 µm | 1.97 mm | 1.99 mm | 16 µm | 0.9997 | 833 | 3,318 | 99 min |
+
+**Checks.** All 46 older scenes keep the window they had, and `wine_marble` and `tideline`, run small with the old and the new code,
+gave identical states and pictures. The spider's scene as it stands in this folder gives the print: run again from 1.9 s and drawn, it came out
+identical in every pixel.
+
 ## Assumptions
 
 Every number lives in `inksim/materials.py` as `Param(value, unit, source, note)`
@@ -1252,6 +1294,8 @@ NUMBA_NUM_THREADS=1 python make_art.py scenes/breaker.toml --no-prints --checkpo
 python render_stills.py out/breaker --paint scenes/paints/estuary.toml --times 2.7 --upsample 5 --format png --jobs 4   # its print
 python render_stills.py out/breaker --times 2.7 --upsample 5 --format png --jobs 4 --tag sunset --paint scenes/paints/sunset.toml $(cat scenes/breaker_sunset.txt)   # the same run in the colours of a sunset
 python render_stills.py out/tideline --paint scenes/paints/river.toml --times 2.9 --crop 11.884,8.916,7.03125 --upsample 8 --format png --jobs 4 --key-azimuth 45 --set render.studio.key_polar_deg=56.0 --set render.studio.key_half_w_deg=16.0 --set render.studio.key_half_h_deg=5.0 --set render.studio.key_radiance=28.0   # a window of Tideline, drawn afresh at print size
+python make_art.py scenes/fan_dance.toml --no-prints --checkpoint-min 10   # round 17: a wide picture (99 min on 2 cores); upstream likewise (54 min)
+python render_stills.py out/fan_dance --times 2.3 --upsample 5 --format png --jobs 4   # its print, 5022 x 3348 px (7 min on 4 cores)
 python make_art.py scenes/study.toml --set physics.sigma_contrast=3 --out out/study_s3 --no-prints
 python swirl_study.py out/study_s0 out/study_s1 out/study_s3 out/study_s6 --labels x0,x1,x3,x6 \
     --times 0.5,2,5,12 --out out/study_sheet.jpg

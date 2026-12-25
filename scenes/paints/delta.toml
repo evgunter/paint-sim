@@ -1,0 +1,36 @@
+# Delta: Estuary's navy, blue and teal water with a fish's colours in it: olive, stone gray,
+# bone and brass (round 17).  The pigment slate is made up for it.
+like = "estuary.toml"
+
+[inks]
+slate = { base = "phthalo_blue", color = "#5f7280" }
+pepper = { base = "carbon_black", opacity = 1.0, color = "#222222" }    # comes only as particles
+
+[paints]
+olive = { moss = 0.64, white = 0.13, black = 0.11, bronze = 0.05, bluedust = 0.03, ochre = 0.02, umber = 0.016 }
+stone = { slate = 0.86, bronze = 0.04, black = 0.036, bluedust = 0.03, pepper = 0.03 }
+bone = { white = 0.9, bronze = 0.03, ochre = 0.028, bluedust = 0.02, umber = 0.011, pepper = 0.01 }
+brass = { gold = 0.77, white = 0.13, bronze = 0.05, umber = 0.038, bluedust = 0.015 }
+mist = { white = 0.64, turq = 0.19, teal = 0.09, bronze = 0.04, bluedust = 0.03 }
+
+[palette]
+paints = ["soot", "ink", "azure", "lagoon", "mist", "bone", "brass", "olive", "stone"]
+weights = [1.2, 1.6, 0.9, 0.9, 0.5, 0.9, 0.7, 1.2, 0.9]
+accents = ["brass", "bone", "coral"]
+accent_weights = [1.2, 0.8, 0.4]
+accent_dabs = 5
+accent_size = 0.65
+blend_um = 12
+seed = 5
+
+[base]
+ramp = ["soot", "ink", "azure", "lagoon", "olive"]
+tone_weights = { soot = 1.0, ink = 2.2, azure = 0.8, lagoon = 0.7, olive = 0.6 }
+accents = { inks = ["mist", "bone", "brass"], weights = [0.5, 0.25, 0.25], rate = 0.07 }
+
+[particles]
+slate = { coarse = 0.08, size_um = [6, 18], tilt = 0.5 }
+pepper = { coarse = 1.0, size_um = [6, 22], tilt = 0.5 }
+
+[render]
+exposure_times = 1.35

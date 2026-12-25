@@ -64,6 +64,8 @@ The scenes in this folder:
 | `plume.toml` | round 16: three big drops, then the knife's tip drawn through them (`kind = "pull"`), three tines one way and one back; small drops on top. In Porcelain; a second print of the same run is in Sunset (`--paint scenes/paints/sunset.toml`) |
 | `oriole.toml` | round 16: a broad ribbon that doubles back on itself and a light drop let go off the top right corner; its tail came out as a beak, and a small dark drop landed where the eye is. In Ember; a second print of the same run is in Sunset (`--paint scenes/paints/sunset.toml`) |
 | `kelp.toml`, `shoal.toml` | round 16, tried small only: five fronds in one current, in Moss; and drops let go by a moving knife, big to small, all turning the same way, in Reef |
+| `upstream.toml` | round 17, a wide picture (24 x 16 mm): a sturgeon, only suggested. The body is one drop let go by a moving knife, the tail fin two small ones, and the plates on its back a thread that coils because the knife moves on slowly while it pours (`drizzle`); snout and fins are drawn out with the knife's tip (`kind = "pull"`). In the paint set Delta |
+| `fan_dance.toml` | round 17, a wide picture (25.5 x 17 mm): a peacock jumping spider, only suggested. The fan is a big drop with one stroke down its middle, the legs are strokes drawn out of a smaller drop below it, one of them up a blade of grass, and the eyes are four dark drops (`tail = 0.0`, so nothing lands on top of them). In Peacock |
 | `paints/` | round 13: sets of paint for any piece whose blobs form themselves (`[paint]`, below); not scenes |
 | `palettes.toml` | colour sets for `palette_sheet.py` and `render_stills.py --ink` (not a scene) |
 
@@ -155,6 +157,8 @@ The sets are files of their own in `scenes/paints/`:
 | `porcelain.toml` | round 14, after the second reference photo: near-white with bronze grain, periwinkle and cobalt on deep indigo, with bronze brown and garnet; a hard red, cyan and old rose |
 | `sunset.toml` | round 14, after a photo of an evening sky: gray-blue lavender, haze, cream and clear yellow against near-black; honey and burnt orange touches |
 | `estuary.toml` | round 16: River with a straw yellow added, for a pale sun |
+| `delta.toml` | round 17: Estuary with olive, stone grey, bone and brass added, for a fish |
+| `peacock.toml` | round 17, the colours of a peacock jumping spider in a photo by Jürgen Otto: marigold, vermilion, periwinkle, turquoise and silver against near-black; leaf green, dusky mauve, and a blue-green from dark to nearly white for the light in the eyes |
 | `bright.toml`, `base.toml` | what the others share (not for use on their own) |
 
 ```bash
@@ -574,7 +578,7 @@ Every formed `[[drip]]`:
 One kind only:
 | pattern | keys |
 |---|---|
-| `hang` | `tip_deg` [22] and `tip_toward_deg` [random]: how far it tips over, and which way; `tail` [0.05]: share of the paint in the thread that lands on top; `round_ends` [false]: round 11, the tail's ends are rounded instead of cut square |
+| `hang` | `tip_deg` [22] and `tip_toward_deg` [random]: how far it tips over, and which way; `tail` [0.05]: share of the paint in the thread that lands on top (0.0: none, the drop stays round and smooth); `round_ends` [false]: round 11, the tail's ends are rounded instead of cut square |
 | `coil`, `drizzle` | `rate_mm3_s` [30]: how fast it pours; `knife_mm` [`height_mm`]: how high the knife is held (higher: thinner thread); `thread_Pa_s` [8]: viscosity while it pours |
 | `coil` | `wander_mm` [0.5]: how far the hand drifts; `cap` [0.8]: height of the pile when the pour ends, in drop diameters; `runs_dry` [off]: round 11, the share of the paint on the knife that this coil uses up. The flow falls as the knife empties (as what is left, cubed), so the thread thins and its coils tighten towards the middle: broad bands outside, finer lines inside. 0.3-0.65 looks best with `rate_mm3_s` 400-800; above ~0.7 the last lines are too fine to see. `true` takes `coil_runs_dry` from `ASSUMPTIONS.md` |
 | `drizzle` | `path_mm`: points the knife passes, relative to `at_mm`; `times_s` or `duration_s`: when. Its volume is the rate times the time, so no `diameter_mm`; `runs_dry` [off]: round 12, as for `coil` (the thread thins as the knife empties, and its volume is less: at 0.5, a third of the rate times the time) |
