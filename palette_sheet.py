@@ -21,7 +21,7 @@ import tomllib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from make_art import make_inks
+from make_art import make_inks, view_size
 from inksim.recolor import ink_swatch, rgb_to_hex, coverage, palette_colors
 
 FONT = "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
@@ -54,7 +54,8 @@ def main():
         pals = {k: pals[k] for k in args.only.split(",")}
     pals = {"as made": {}, **pals}
     canvas = cfg["canvas"]
-    view_cells = canvas["cells"] * canvas.get("view_mm", canvas["size_mm"]) / canvas["size_mm"]
+    view = view_size(canvas, canvas["size_mm"])
+    view_cells = canvas["cells"] * view[0] / canvas["size_mm"]
     up = max(1, round(args.size / view_cells))
     times = sorted(float(f[7:-4]) for f in os.listdir(args.run)
                    if f.startswith("state_t") and f.endswith(".npz"))
@@ -64,7 +65,7 @@ def main():
 
     st = np.load(os.path.join(args.run, f"state_t{t:05.2f}.npz"))
     names = [str(n) for n in st["inks"]]
-    cov = coverage(st["c"], canvas.get("view_mm", canvas["size_mm"]) / canvas["size_mm"])
+    cov = coverage(st["c"], [v / canvas["size_mm"] for v in view])
     print("coverage:", ", ".join(f"{n} {v:.2f}" for n, v in sorted(zip(names, cov), key=lambda r: -r[1])
                                  if n in cfg["inks"]))
     tiles = []
@@ -72,8 +73,9 @@ def main():
         tag = "pal-" + name.replace(" ", "_")
         pal = palette_colors(pal, names, cfg["inks"], cov)
         cmd = [sys.executable, "render_stills.py", args.run, "--times", f"{t:g}",
-               "--upsample", str(up), "--view", str(canvas.get("view_mm", 15.0)),
-               "--out", tile_dir, "--tag", tag]
+               "--upsample", str(up), "--out", tile_dir, "--tag", tag]
+        if view[0] == view[1]:
+            cmd += ["--view", str(canvas.get("view_mm", 15.0))]
         for ink, col in pal.items():
             cmd += ["--ink", f"{ink}={col}"]
         subprocess.run(cmd, check=True, cwd=os.path.dirname(os.path.abspath(__file__)))

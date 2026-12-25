@@ -147,10 +147,10 @@ def recolor(ink, color, opacity=0.0, tolerance=1.0):
 def coverage(c, view_frac=0.75):
     """Share of the visible surface each ink covers: its fraction in the top
     sigma layer, averaged over the centred field of view (view_frac of the
-    canvas side).  c is a saved state's c[k, layer, j, i]."""
+    canvas side, or its shares across and down).  c is a saved state's c[k, layer, j, i]."""
     N = c.shape[-1]
-    a = int(round(N * (1.0 - view_frac) / 2.0))
-    return np.asarray(c[:, -1, a:N - a, a:N - a], np.float64).mean(axis=(1, 2))
+    a, b = (int(round(N * (1.0 - f) / 2.0)) for f in np.broadcast_to(view_frac, 2))
+    return np.asarray(c[:, -1, b:N - b, a:N - a], np.float64).mean(axis=(1, 2))
 
 
 def palette_colors(pal, names, coloured, cov=None):

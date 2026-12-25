@@ -18,7 +18,8 @@ import tomllib
 import numpy as np
 from PIL import Image, ImageDraw
 
-from make_art import make_base, set_path, plan_drips, make_inks, drip_mix, speckle_spec, FLOW_AID, MM
+from make_art import (make_base, set_path, plan_drips, make_inks, drip_mix, speckle_spec, view_box, view_size,
+                      FLOW_AID, MM)
 from inksim.scene import impact_spread, fall_speed, FanDrop
 from inksim.materials import GLOBAL
 from inksim.paint import load_set, paint_ground, recipe_table, use_set
@@ -48,7 +49,7 @@ def render_base(cfg, px=768, crop=None):
     seed = canvas.get("seed", 1)
     rng = np.random.default_rng(seed)
     L = canvas.get("size_mm", 20.0) * MM
-    view = canvas.get("view_mm", 15.0) * MM
+    view, high = (v * MM for v in view_size(canvas))
     names = list(cfg["inks"])
     K = len(names)
     if cfg.get("paint"):           # painted with a set (round 13): the ground is made of its paints
@@ -57,23 +58,24 @@ def render_base(cfg, px=768, crop=None):
         pattern = paint_ground(pattern, cfg["base"], pn, recipes, L, seed)
     else:
         pattern, strokes = make_base(cfg, names, K, L, rng, seed)
-    off = canvas.get("view_offset_mm", [0, 0])
-    x0, y0 = (L - view) / 2 + off[0] * MM, (L - view) / 2 + off[1] * MM
+    x0, _, y0, _ = view_box(canvas, L)
     if crop:                       # (x, y, size) in mm, in the view's own frame
         x0, y0, view = x0 + (crop[0] - crop[2] / 2) * MM, y0 + (crop[1] - crop[2] / 2) * MM, crop[2] * MM
+        high = view
+    ny = max(int(round(px * high / view)), 1)                             # px: the picture's width
     x = x0 + (np.arange(px) + 0.5) * view / px
-    y = y0 + (np.arange(px) + 0.5) * view / px
+    y = y0 + (np.arange(ny) + 0.5) * view / px
     X, Y = np.meshgrid(x, y)
     cols = np.array([ink_rgb(n, cfg["inks"][n]) for n in names])          # (K, 3)
     op = cfg.get("render", {}).get("opacity", 0.85)
-    img = np.zeros((px, px, 3))
-    seen = np.zeros((px, px))
+    img = np.zeros((ny, px, 3))
+    seen = np.zeros((ny, px))
     # top layer first: each layer hides what is under it by about the ink's opacity
     for zeta in (0.92, 0.75, 0.58, 0.42, 0.25, 0.08):
         Xs, Ys = X, Y
         for st in reversed(strokes):
             Xs, Ys = st.inverse(Xs, Ys, zeta)
-        comp = pattern(Xs, Ys)                                            # (K, px, px)
+        comp = pattern(Xs, Ys)                                            # (K, ny, px)
         rgb = np.einsum("kij,kc->ijc", comp, cols)
         a = (1 - seen) * (1 - (1 - op) ** 2)
         img += a[..., None] * rgb
@@ -107,9 +109,9 @@ def paint_fans(img, cfg, x0, y0, view, grow=1.25):
     no flow, no push, no relief; later drips on top."""
     names = list(cfg["inks"])
     cols = np.array([ink_rgb(n, cfg["inks"][n]) for n in names])
-    px = img.shape[0]
+    ny, px = img.shape[:2]
     x = x0 + (np.arange(px) + 0.5) * view / px
-    y = y0 + (np.arange(px) + 0.5) * view / px
+    y = y0 + (np.arange(ny) + 0.5) * view / px
     X, Y = np.meshgrid(x, y)
     lin = srgb_to_lin(img / 255.0)
     for xd, yd, r, t, e in sorted(drip_rings(cfg), key=lambda q: q[3]):

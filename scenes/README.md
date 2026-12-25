@@ -77,7 +77,7 @@ Every table and key below is optional; defaults are in brackets.
 | key | meaning |
 |---|---|
 | `size_mm` [20] | simulated square of ink (closed walls) |
-| `view_mm` [15] | field of view of the picture, centred. A tighter frame can have a smaller canvas: the round-13 layouts show 12 mm of 16 mm, and 768 cells there are about as fine as 1024 on 20 mm (21 µm against 20), and 44% fewer |
+| `view_mm` [15] | field of view of the picture, centred: one number for a square, `[width, height]` for a wide or a tall picture (the canvas stays square). A tighter frame can have a smaller canvas: the round-13 layouts show 12 mm of 16 mm, and 768 cells there are about as fine as 1024 on 20 mm (21 µm against 20), and 44% fewer |
 | `view_offset_mm` [0, 0] | shift the view |
 | `cells` [256] | grid cells per side: 256 for a quick look, 512 for a good look, 1024 for print (20 µm cells); also 3, 5 or 7 times a power of two (384, 640, 896) |
 | `seed` [1] | random seed: change it for a different piece with the same recipe |

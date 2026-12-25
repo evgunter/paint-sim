@@ -692,7 +692,21 @@ def flow_aid_events(cfg, fa, rng, L):
 SPRITZ = dict(count=45, burst_s=0.0, diameter_mm=[0.04, 0.12], settle_s=5.5)
 
 
-def spritz_events(cfg, fa, seed, L, view_box):
+def view_size(canvas, default=15.0):
+    """Width and height of the picture, mm: [canvas] view_mm is one number (a square) or [width, height]."""
+    v = canvas.get("view_mm", default)
+    return tuple(float(x) for x in v) if isinstance(v, (list, tuple)) else (float(v), float(v))
+
+
+def view_box(canvas, L, size=None):
+    """The part of the canvas a picture shows, (x0, x1, y0, y1) in m: view_size about the middle,
+    moved by view_offset_mm.  size: a square of this many mm in the middle instead."""
+    w, h = (x * MM for x in (view_size(canvas) if size is None else (size, size)))
+    ox, oy = (float(x) * MM for x in (canvas.get("view_offset_mm", [0.0, 0.0]) if size is None else (0.0, 0.0)))
+    return (L - w) / 2 + ox, (L - w) / 2 + ox + w, (L - h) / 2 + oy, (L - h) / 2 + oy + h
+
+
+def spritz_events(cfg, fa, seed, L, view):
     """[spritz]: one late burst of fine flow-aid drops at t_s.  It draws from its own
     random stream, so adding it to a finished piece (resumed from one of its states)
     changes nothing that happened before t_s."""
@@ -701,7 +715,7 @@ def spritz_events(cfg, fa, seed, L, view_box):
         return []
     t0 = float(r["t_s"])
     rng = np.random.default_rng([int(seed), 5, int(round(t0 * 1000))])
-    reg = np.array(r["region_mm"]) * MM if "region_mm" in r else np.array(view_box)
+    reg = np.array(r["region_mm"]) * MM if "region_mm" in r else np.array(view)
     dmin, dmax = r.get("diameter_mm", SPRITZ["diameter_mm"])
     spd = r.get("speed_m_s", GLOBAL["spray_impact_speed"].value)
     ev = []
@@ -717,7 +731,7 @@ BEADS = dict(count=12, burst_s=0.0, diameter_mm=[0.12, 0.4], ink_count=0, ink_di
              ink_stripes=[2, 4])
 
 
-def bead_events(cfg, names, seed, view_box):
+def bead_events(cfg, names, seed, view):
     """[beads]: a late burst of clear drops (water) at t_s, and ink_count small
     striped drips (satellites from the knife).  Where the ink has skinned over they
     stay as beads; where it is still wet the water mixes in and the drips land as
@@ -729,7 +743,7 @@ def bead_events(cfg, names, seed, view_box):
         return ev
     t0 = float(r["t_s"])
     rng = np.random.default_rng([int(seed), 7, int(round(t0 * 1000))])
-    reg = np.array(r["region_mm"]) * MM if "region_mm" in r else np.array(view_box)
+    reg = np.array(r["region_mm"]) * MM if "region_mm" in r else np.array(view)
     get = lambda k: r.get(k, BEADS[k])
     dmin, dmax = get("diameter_mm")
     for k in range(int(get("count"))):
@@ -873,7 +887,7 @@ def main():
     rng = np.random.default_rng(seed)
     L = canvas.get("size_mm", 20.0) * MM
     N = canvas.get("cells", 256)
-    view = canvas.get("view_mm", 15.0) * MM
+    view = view_box(canvas, L)
 
     names, inks, opac, fa = make_inks(cfg)
     painted, pigments, shown = cfg.get("paint"), names, inks     # (what the renderer draws with)
@@ -965,10 +979,8 @@ def main():
     events = drip_events(cfg, names, rng, L, inks) + (flow_aid_events(cfg, fa, rng, L) if fa is not None else [])
     for tl in cfg.get("tool", []):
         events.append(dict(t=tl.get("t", 1.0), kind="tool", spec=tl))
-    c0x = (L - view) / 2 + canvas.get("view_offset_mm", [0, 0])[0] * MM
-    c0y = (L - view) / 2 + canvas.get("view_offset_mm", [0, 0])[1] * MM
-    events += spritz_events(cfg, fa, seed, L, (c0x, c0x + view, c0y, c0y + view))
-    events += bead_events(cfg, names, seed, (c0x, c0x + view, c0y, c0y + view))
+    events += spritz_events(cfg, fa, seed, L, view)
+    events += bead_events(cfg, names, seed, view)
     events.sort(key=lambda e: e["t"])            # (stable: a spritz lands after anything else at t_s)
 
     def skinned(x, y):
@@ -1161,13 +1173,12 @@ def main():
                       lens=rcfg.get("lens_um", GLOBAL["lens_blur"].value / 1e-6) * 1e-6)
     printer = MacroRenderer(shown, upsample=rcfg.get("upsample", 3), vignette=rcfg.get("vignette", 0.0),
                             **common)
-    previewer = MacroRenderer(shown, upsample=max(1, round(768 / (view / sim.dx))),
+    previewer = MacroRenderer(shown, upsample=max(1, round(768 / ((view[1] - view[0]) / sim.dx))),
                               vignette=rcfg.get("vignette", 0.0), **common)
-    window = (c0x, c0x + view, c0y, c0y + view)
 
     def picture(renderer):
         c = ColourInMaps(len(pigments), sim.c.shape[1:], None if fa is None else sim.c[fa]) if painted else None
-        return renderer.render(sim, window=window, c=c)
+        return renderer.render(sim, window=view, c=c)
 
     # --- timeline
     end = ocfg.get("end_s", 10.0)

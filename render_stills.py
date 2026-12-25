@@ -193,8 +193,9 @@ def main():
                 states = [p for p in states if min(abs(float(os.path.basename(p)[7:-4]) - w)
                                                    for w in want) < 0.02] or states
             st = np.load(states[-1])
-            cov = coverage(st["c"], cfg["canvas"].get("view_mm", cfg["canvas"]["size_mm"])
-                           / cfg["canvas"]["size_mm"])
+            from make_art import view_size
+            size = cfg["canvas"]["size_mm"]
+            cov = coverage(st["c"], [v / size for v in view_size(cfg["canvas"], size)])
             mapped = palette_colors(pal, [str(n) for n in st["inks"]], cfg["inks"], cov)
             args.ink = [f"{k}={v}" for k, v in mapped.items()] + args.ink
             if not args.tag:
@@ -263,10 +264,8 @@ def main():
             window = (x - s / 2, x + s / 2, y - s / 2, y + s / 2)
             tag = "crop_{:.1f}_{:.1f}_{:.1f}".format(*(v / MM for v in (x, y, s)))
         else:
-            canvas = cfg.get("canvas", {})
-            view = (args.view or canvas.get("view_mm", 15.0)) * MM
-            ox, oy = (0.0, 0.0) if args.view else canvas.get("view_offset_mm", [0.0, 0.0])
-            window = tuple((L - view) / 2 + v for v in (ox * MM, ox * MM + view, oy * MM, oy * MM + view))
+            from make_art import view_box
+            window = view_box(cfg.get("canvas", {}), L, args.view)
             tag = "full"
         sim = types.SimpleNamespace(h=h, c=c, z=z, dx=dx)
         maps = None
